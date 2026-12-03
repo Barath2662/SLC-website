@@ -15,13 +15,13 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full space-y-1.5">
         {label && (
-          <label htmlFor={inputId} className="block text-xs font-semibold uppercase tracking-wider text-slate-800">
-            {label} {required && <span className="text-[#C8A44D]">*</span>}
+          <label htmlFor={inputId} className="block text-xs font-semibold uppercase tracking-wider text-[#1E293B]">
+            {label} {required && <span className="text-[#9E731B]">*</span>}
           </label>
         )}
         <div className="relative flex items-center">
           {leftIcon && (
-            <span className="absolute left-3.5 text-slate-500 pointer-events-none shrink-0">
+            <span className="absolute left-3.5 text-[#64748B] pointer-events-none shrink-0">
               {leftIcon}
             </span>
           )}
@@ -30,7 +30,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             id={inputId}
             required={required}
             className={cn(
-              'w-full bg-white border border-[#D6D3D1] rounded-xl px-4 py-3 text-sm text-[#111111] placeholder:text-slate-400 transition-all duration-200 focus:outline-none focus:border-[#C8A44D] focus:ring-2 focus:ring-[#C8A44D]/20 disabled:opacity-50 disabled:cursor-not-allowed',
+              'w-full bg-white border border-[#D8D0C1] rounded-xl px-4 py-3 text-sm text-[#141E2B] placeholder:text-[#94A3B8] transition-all duration-200 focus:outline-none focus:border-[#C89B3C] focus:ring-2 focus:ring-[#C89B3C]/20 disabled:opacity-50 disabled:cursor-not-allowed',
               leftIcon && 'pl-11',
               error && 'border-red-500 focus:border-red-500 focus:ring-red-500/20',
               className

@@ -33,9 +33,9 @@ export const SERVICES_DATA: ServiceItem[] = [
     title: 'Outstation Trips & Round Trips',
     slug: 'outstation-taxi',
     tagline: 'Smooth Highway Travel Across Tamil Nadu, Kerala, Karnataka & Andhra Pradesh',
-    subtitle: 'Hassle-Free Intercity Cab Rentals for Family Holidays & Outstation Journeys',
-    shortDescription: 'Comfortable one-way and round-trip outstation cabs to Ooty, Munnar, Kodaikanal, Mysore, Bangalore, Chennai, and Madurai.',
-    fullDescription: 'Embark on relaxing highway journeys with experienced commercial drivers who know South Indian highways and hill routes intimately. Whether planning a weekend getaway to Ooty or a multi-state road trip across Tamil Nadu, Kerala, and Karnataka, our well-maintained AC fleet ensures safety and comfort.',
+    subtitle: 'Hassle-Free Intercity Cab Rentals & South India Tours (Coimbatore ↔ Bangalore, Chennai, Cochin)',
+    shortDescription: 'One-way and round-trip intercity cabs between Coimbatore, Bangalore, Chennai & Cochin, plus custom Tamil Nadu, Kerala, Karnataka & Andhra Pradesh tour packages.',
+    fullDescription: 'Embark on relaxing highway journeys with experienced commercial drivers who know South Indian highways and hill routes intimately. Whether you need a bidirectional intercity cab between Coimbatore and Bangalore, Chennai, or Cochin (Kochi), or a multi-day Tamil Nadu tour, Kerala tour, Karnataka tour, or Andhra Pradesh tour across South India, our sanitized AC fleet ensures safety and comfort.',
     iconName: 'Compass',
     imageUrl: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=1200&auto=format&fit=crop',
     recommendedVehicles: ['Sedan', 'SUV', 'MVP', 'Tempo Traveller', 'Force Urbania'],
@@ -152,7 +152,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     shortDescription: 'Contractual employee transport services for companies in Saravanampatti, Peelamedu, Singanallur, and Tiruppur industrial belts.',
     fullDescription: 'Keep your workforce punctual and safe with reliable daily commute routes. We provide contract-based employee transportation using speed-governed, sanitized Mini Buses, Tempo Travellers, and sedans.',
     iconName: 'ShieldCheck',
-    imageUrl: 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?q=80&w=1200&auto=format&fit=crop',
+    imageUrl: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796318719/35-seater-mini-bus_hc9vr2.webp',
     recommendedVehicles: ['Tempo Traveller', 'Coach', 'Mini Bus', 'Bus'],
     keyBenefits: [
       'GPS Tracked Vehicles & Route Optimization',
@@ -175,7 +175,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     shortDescription: 'Industrial visit bus rentals for engineering, textile, and management college students in Coimbatore visiting factories across Tamil Nadu and Karnataka.',
     fullDescription: 'Coimbatore is an educational hub. Srii Lakshmi Cab supports colleges, polytechnics, and schools with audited, speed-governed Mini Buses and Large Buses for industrial exposure trips to textile mills, pump manufacturing units, and IT hubs.',
     iconName: 'GraduationCap',
-    imageUrl: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=1200&auto=format&fit=crop',
+    imageUrl: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796318636/Coach21Seater_db11wf.webp',
     recommendedVehicles: ['Tempo Traveller', 'Coach', 'Mini Bus', 'Bus'],
     keyBenefits: [
       'Safety Audited Speed-Governed Buses',
@@ -196,9 +196,9 @@ export const SERVICES_DATA: ServiceItem[] = [
     slug: 'school-college-trips',
     subtitle: 'Fun & Secure Outing Buses for School Picnics & Educational Tours',
     shortDescription: 'High-capacity tourist bus rentals for school annual picnics, science center outings, and college sports meets.',
-    fullDescription: 'Planning an annual picnic or sports event for students? Our 35-seater and 50-seater tourist buses feature air-suspension comfort, PA audio systems for announcements, and experienced drivers prioritized for student safety.',
+    fullDescription: 'Planning an annual picnic or sports event for students? Our 35-seater and 55-seater tourist buses feature air-suspension comfort, PA audio systems for announcements, and experienced drivers prioritized for student safety.',
     iconName: 'Building',
-    imageUrl: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=1200&auto=format&fit=crop',
+    imageUrl: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796318780/bus_ffwvvk.webp',
     recommendedVehicles: ['Tempo Traveller', 'Coach', 'Mini Bus', 'Bus'],
     keyBenefits: [
       'Air-Suspension Comfort for Long Journeys',
@@ -208,7 +208,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     ],
     faqs: [
       {
-        question: 'Can we book a 50-seater bus for a day trip to Black Thunder theme park?',
+        question: 'Can we book a 55-seater bus for a day trip to Black Thunder theme park?',
         answer: 'Yes! We frequently arrange student group trips to Black Thunder (Mettupalayam) and local amusement centers.'
       }
     ]
@@ -221,7 +221,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     shortDescription: 'Customized local city cab tours covering Marudhamalai Temple, Isha Adiyogi, GD Naidu Museum, VOC Park, and Siruvani Waterfalls.',
     fullDescription: 'Explore the Textile Capital of South India at your own pace. Hire a dedicated AC cab for 8 Hours / 80 KM or custom local packages to visit famous landmarks, textile shopping streets, and temples in comfort.',
     iconName: 'MapPin',
-    imageUrl: 'https://images.unsplash.com/photo-1567157577867-05ccb1388e66?q=80&w=1200&auto=format&fit=crop',
+    imageUrl: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796319445/coimbatore_emabny.webp',
     recommendedVehicles: ['Hatchback', 'Sedan', 'SUV', 'MVP'],
     keyBenefits: [
       'Flexible Hourly & KM City Packages',

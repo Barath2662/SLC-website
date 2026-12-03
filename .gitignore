@@ -56,6 +56,8 @@ pnpm-debug.log*
 # 6. SQLite Databases (Development / Local)
 # ------------------------------------------
 *.db
+*.db-shm
+*.db-wal
 *.sqlite
 *.sqlite3
 database/*.db

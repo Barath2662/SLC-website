@@ -1,5 +1,17 @@
-import React, { useState } from 'react';
-import { Phone, MessageSquare, CheckCircle2, ShieldCheck, Send, Calendar, MapPin, Users, Car } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import {
+  Phone,
+  MessageSquare,
+  CheckCircle2,
+  ShieldCheck,
+  Send,
+  Calendar,
+  MapPin,
+  Users,
+  Car,
+  Compass,
+  RotateCcw,
+} from 'lucide-react';
 import { BRAND_DETAILS } from '@/constants/brand';
 import { EnquiryFormData } from '@/types';
 import { Input } from '@/components/ui/Input';
@@ -21,28 +33,65 @@ const VEHICLE_OPTIONS = [
   { value: 'Not Sure Yet', label: 'Not Sure Yet (Advisor Will Recommend)' },
   { value: 'Hatchback', label: 'Hatchback (4 Passengers)' },
   { value: 'Sedan', label: 'Sedan (4 Passengers)' },
-  { value: 'SUV', label: 'SUV (6-7 Passengers)' },
-  { value: 'MVP', label: 'MVP (6-7 Passengers)' },
-  { value: 'Tempo Traveller 12 Seater', label: 'Tempo Traveller (12 Seater)' },
-  { value: 'Tempo Traveller 15 Seater', label: 'Tempo Traveller (15 Seater)' },
-  { value: 'Tempo Traveller 18-20 Seater', label: 'Tempo Traveller (18-20 Seater)' },
-  { value: 'Force Urbania Executive', label: 'Force Urbania Luxury (12-20 Seater)' },
-  { value: 'Coach 21 Seater', label: 'Coach (21 Seater)' },
-  { value: 'Mini Bus 29-35 Seater', label: 'Mini Bus (29 & 35 Seater)' },
-  { value: 'Large Bus 40+ Seater', label: 'Large Bus (40+ Seater)' },
+  { value: 'SUV', label: 'SUV (6 Passengers)' },
+  { value: 'MVP', label: 'MVP — Innova Crysta (6–7 Passengers)' },
+  { value: 'Tempo Traveller', label: 'Tempo Traveller (9 / 13 / 17 Seater)' },
+  { value: 'Force Urbania', label: 'Force Urbania Luxury (13 / 16 Seater)' },
+  { value: 'Executive Coach', label: 'Executive Coach (21 Seater)' },
+  { value: 'Mini Bus', label: 'Mini Bus (35 Seater)' },
+  { value: 'Luxury Tourist Bus', label: 'Luxury Tourist Bus (55 Seater)' },
 ];
 
 const TRIP_TYPE_OPTIONS = [
-  { value: 'Airport Transfer', label: 'Airport Transfer' },
-  { value: 'Outstation Trip', label: 'Outstation Trip / Round Trip' },
-  { value: 'Family Tour', label: 'Family Holiday / Vacation' },
-  { value: 'Temple / Pilgrimage Tour', label: 'Temple / Pilgrimage Visit' },
-  { value: 'Wedding Event', label: 'Wedding Transportation' },
-  { value: 'Corporate Travel', label: 'Corporate / Business Travel' },
-  { value: 'Industrial Visit', label: 'Industrial Visit / College Tour' },
-  { value: 'Local Sightseeing', label: 'Local Coimbatore Sightseeing' },
+  { value: 'Airport Transfers', label: 'Airport Transfers (CJB)' },
+  { value: 'Outstation Trips & Round Trips', label: 'Outstation Trip / Round Trip' },
+  { value: 'Family Vacation Tours', label: 'Family Holiday / Vacation' },
+  { value: 'Temple & Pilgrimage Tours', label: 'Temple / Pilgrimage Tour' },
+  { value: 'Wedding Guest Logistics', label: 'Wedding Transportation' },
+  { value: 'Corporate & Executive Travel', label: 'Corporate / Business Travel' },
+  { value: 'Employee Transport Services', label: 'Employee Transport Services' },
+  { value: 'Industrial Visits & Educational Trips', label: 'Industrial Visit / College Tour' },
+  { value: 'School & College Excursions', label: 'School & College Excursions' },
+  { value: 'Local Coimbatore Sightseeing', label: 'Local Coimbatore Sightseeing' },
   { value: 'Other', label: 'Other Special Journey' },
 ];
+
+const normalizeVehicleValue = (raw?: string): string => {
+  if (!raw) return '';
+  const exact = VEHICLE_OPTIONS.find((opt) => opt.value.toLowerCase() === raw.toLowerCase());
+  if (exact) return exact.value;
+
+  const lower = raw.toLowerCase();
+  if (lower.includes('hatchback')) return 'Hatchback';
+  if (lower.includes('sedan')) return 'Sedan';
+  if (lower.includes('urbania')) return 'Force Urbania';
+  if (lower.includes('tempo')) return 'Tempo Traveller';
+  if (lower.includes('mvp') || lower.includes('crysta')) return 'MVP';
+  if (lower.includes('suv')) return 'SUV';
+  if (lower.includes('coach')) return 'Executive Coach';
+  if (lower.includes('mini bus')) return 'Mini Bus';
+  if (lower.includes('bus')) return 'Luxury Tourist Bus';
+  return '';
+};
+
+const normalizeServiceValue = (raw?: string): string => {
+  if (!raw) return '';
+  const exact = TRIP_TYPE_OPTIONS.find((opt) => opt.value.toLowerCase() === raw.toLowerCase());
+  if (exact) return exact.value;
+
+  const lower = raw.toLowerCase();
+  if (lower.includes('airport')) return 'Airport Transfers';
+  if (lower.includes('outstation')) return 'Outstation Trips & Round Trips';
+  if (lower.includes('family')) return 'Family Vacation Tours';
+  if (lower.includes('temple') || lower.includes('pilgrimage')) return 'Temple & Pilgrimage Tours';
+  if (lower.includes('wedding')) return 'Wedding Guest Logistics';
+  if (lower.includes('corporate')) return 'Corporate & Executive Travel';
+  if (lower.includes('employee')) return 'Employee Transport Services';
+  if (lower.includes('industrial')) return 'Industrial Visits & Educational Trips';
+  if (lower.includes('school') || lower.includes('college')) return 'School & College Excursions';
+  if (lower.includes('local')) return 'Local Coimbatore Sightseeing';
+  return '';
+};
 
 export const UniversalEnquiryForm: React.FC<UniversalEnquiryFormProps> = ({
   initialVehicle,
@@ -59,16 +108,27 @@ export const UniversalEnquiryForm: React.FC<UniversalEnquiryFormProps> = ({
     pickupLocation: '',
     destination: initialDestination || '',
     travelDate: '',
-    vehicleCategory: initialVehicle || '',
+    vehicleCategory: normalizeVehicleValue(initialVehicle),
     passengerCount: '',
-    tripType: initialService || '',
+    tripType: normalizeServiceValue(initialService),
     message: '',
   });
 
+  useEffect(() => {
+    setFormData((prev) => ({
+      ...prev,
+      destination: initialDestination || prev.destination,
+      vehicleCategory: normalizeVehicleValue(initialVehicle) || prev.vehicleCategory,
+      tripType: normalizeServiceValue(initialService) || prev.tripType,
+    }));
+  }, [initialVehicle, initialDestination, initialService]);
+
   const [honeypot, setHoneypot] = useState('');
   const [phoneError, setPhoneError] = useState('');
+  const [submitError, setSubmitError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [savedToServer, setSavedToServer] = useState(true);
 
   const validatePhone = (phoneStr: string) => {
     const cleaned = phoneStr.replace(/\D/g, '');
@@ -80,8 +140,25 @@ export const UniversalEnquiryForm: React.FC<UniversalEnquiryFormProps> = ({
     return true;
   };
 
+  const buildWhatsAppSummary = () => {
+    const lines = [
+      `Hello Srii Lakshmi Cab, I would like to request a travel quote:`,
+      `• Name: ${formData.name}`,
+      `• Phone: ${formData.phone}`,
+      `• Pickup: ${formData.pickupLocation}`,
+      `• Destination: ${formData.destination}`,
+      `• Travel Date: ${formData.travelDate}`,
+      formData.passengerCount ? `• Passengers: ${formData.passengerCount}` : null,
+      formData.vehicleCategory ? `• Vehicle: ${formData.vehicleCategory}` : null,
+      formData.tripType ? `• Trip Type: ${formData.tripType}` : null,
+      formData.message ? `• Notes: ${formData.message}` : null,
+    ].filter(Boolean);
+    return lines.join('\n');
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError('');
 
     if (honeypot) {
       return;
@@ -100,72 +177,112 @@ export const UniversalEnquiryForm: React.FC<UniversalEnquiryFormProps> = ({
       });
 
       if (res.success) {
+        setSavedToServer(res.savedToServer !== false);
         setIsSuccess(true);
       } else {
-        alert(res.error || 'Failed to submit enquiry.');
+        setSubmitError(res.error || 'Failed to submit enquiry. Please try again or call us directly.');
       }
     } catch (err) {
       console.error(err);
-      alert('Network error. Please call us directly at 9443914314.');
+      setSubmitError('Unable to reach server. Please use WhatsApp or Call Desk below.');
     } finally {
       setIsSubmitting(false);
     }
   };
 
+  const handleReset = () => {
+    setIsSuccess(false);
+    setSubmitError('');
+    setFormData({
+      name: '',
+      phone: '',
+      pickupLocation: '',
+      destination: initialDestination || '',
+      travelDate: '',
+      vehicleCategory: normalizeVehicleValue(initialVehicle),
+      passengerCount: '',
+      tripType: normalizeServiceValue(initialService),
+      message: '',
+    });
+  };
+
   if (isSuccess) {
     return (
-      <div className="bg-dark-card border border-gold-500/40 rounded-3xl p-8 sm:p-10 text-center space-y-6 gold-border-glow animate-in fade-in duration-300">
-        <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mx-auto">
-          <CheckCircle2 className="w-10 h-10" />
+      <div className="bg-white border border-[#C89B3C]/45 rounded-3xl p-6 sm:p-10 text-center space-y-6 shadow-xl gold-border-glow animate-in fade-in duration-300">
+        <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center mx-auto">
+          <CheckCircle2 className="w-9 h-9" />
         </div>
 
         <div className="space-y-2">
-          <span className="text-xs font-semibold uppercase tracking-widest text-gold-400">
-            Enquiry Received
+          <span className="text-xs font-semibold uppercase tracking-widest text-[#8A6112]">
+            {savedToServer ? 'Enquiry Received' : 'Trip Details Ready'}
           </span>
-          <h3 className="font-serif font-bold text-2xl sm:text-3xl text-white">
+          <h3 className="font-serif font-bold text-2xl sm:text-3xl text-[#141E2B]">
             Thank You, {formData.name}!
           </h3>
-          <p className="text-slate-300 text-sm max-w-md mx-auto leading-relaxed">
-            Thank you for choosing <strong className="text-white">{BRAND_DETAILS.name}</strong>. Our travel advisor will contact you shortly at <span className="text-gold-400 font-semibold">{formData.phone}</span> with the best travel plan.
-          </p>
+          {savedToServer ? (
+            <p className="text-[#475569] text-sm max-w-md mx-auto leading-relaxed">
+              Thank you for choosing <strong className="text-[#141E2B]">{BRAND_DETAILS.name}</strong>. Our travel advisor will contact you shortly at{' '}
+              <span className="text-[#8A6112] font-semibold">{formData.phone}</span> with the best travel plan.
+            </p>
+          ) : (
+            <p className="text-[#475569] text-sm max-w-md mx-auto leading-relaxed">
+              Our online enquiry server is currently in static mode. Tap <strong className="text-[#141E2B]">Send via WhatsApp</strong> below to dispatch your filled details directly to our 24×7 travel desk, or call us immediately.
+            </p>
+          )}
         </div>
 
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
           <Button
             variant="primary"
+            size="md"
+            className="w-full sm:w-auto"
+            onClick={() => openWhatsAppModal(buildWhatsAppSummary())}
+            leftIcon={<MessageSquare className="w-4 h-4" />}
+          >
+            {savedToServer ? 'Also Send via WhatsApp' : 'Send via WhatsApp Now'}
+          </Button>
+
+          <Button
+            variant="outline"
             size="md"
             className="w-full sm:w-auto"
             onClick={openCallModal}
             leftIcon={<Phone className="w-4 h-4" />}
           >
-            Click to Call
-          </Button>
-
-          <Button
-            variant="secondary"
-            size="md"
-            className="w-full sm:w-auto"
-            onClick={() => openWhatsAppModal(`Hello Srii Lakshmi Cab, I submitted an enquiry for ${formData.destination || 'a trip'}. Please update me.`)}
-            leftIcon={<MessageSquare className="w-4 h-4 text-emerald-400" />}
-          >
-            WhatsApp Us
+            Click to Call Desk
           </Button>
         </div>
 
-        <p className="text-[11px] text-slate-500">
-          Average response time: 15–30 minutes during business hours (24x7 Support).
-        </p>
+        <div className="pt-2 flex flex-col items-center gap-2">
+          <button
+            type="button"
+            onClick={handleReset}
+            className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[#64748B] hover:text-[#141E2B] transition-colors cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Submit Another Enquiry</span>
+          </button>
+          <p className="text-[11px] text-[#64748B]">
+            Average response time: 15–30 minutes (24×7 Support).
+          </p>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="bg-dark-card border border-slate-800 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl space-y-6">
-      <div>
-        <h3 className="font-serif font-bold text-2xl text-white mb-2">{formTitle}</h3>
-        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{formSubtitle}</p>
+    <div className="bg-white border border-[#E5DFD3] rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xl space-y-6">
+      <div className="space-y-1.5">
+        <h3 className="font-serif font-bold text-2xl sm:text-3xl text-[#141E2B]">{formTitle}</h3>
+        <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">{formSubtitle}</p>
       </div>
+
+      {submitError && (
+        <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
+          {submitError}
+        </div>
+      )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Hidden Honeypot Field for anti-spam */}
@@ -192,6 +309,7 @@ export const UniversalEnquiryForm: React.FC<UniversalEnquiryFormProps> = ({
             label="Mobile Phone Number"
             placeholder="10-digit mobile number"
             type="tel"
+            inputMode="numeric"
             required
             error={phoneError}
             value={formData.phone}
@@ -216,13 +334,13 @@ export const UniversalEnquiryForm: React.FC<UniversalEnquiryFormProps> = ({
             label="Destination"
             placeholder="e.g. Ooty / Munnar / Local / Airport"
             required
-            leftIcon={<MapPin className="w-4 h-4 text-gold-500" />}
+            leftIcon={<MapPin className="w-4 h-4 text-[#9E731B]" />}
             value={formData.destination}
             onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
           />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Input
             label="Travel Date"
             type="date"
@@ -232,12 +350,25 @@ export const UniversalEnquiryForm: React.FC<UniversalEnquiryFormProps> = ({
             onChange={(e) => setFormData({ ...formData, travelDate: e.target.value })}
           />
 
+          <Input
+            label="Passenger Count"
+            type="number"
+            min={1}
+            max={100}
+            placeholder="e.g. 4, 12, 35"
+            leftIcon={<Users className="w-4 h-4" />}
+            value={formData.passengerCount || ''}
+            onChange={(e) => setFormData({ ...formData, passengerCount: e.target.value })}
+          />
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Select
             label="Preferred Vehicle"
             options={VEHICLE_OPTIONS}
             placeholder="Select Vehicle Category"
             leftIcon={<Car className="w-4 h-4" />}
-            value={formData.vehicleCategory}
+            value={formData.vehicleCategory || ''}
             onChange={(e) => setFormData({ ...formData, vehicleCategory: e.target.value })}
           />
 
@@ -245,15 +376,15 @@ export const UniversalEnquiryForm: React.FC<UniversalEnquiryFormProps> = ({
             label="Trip Type"
             options={TRIP_TYPE_OPTIONS}
             placeholder="Select Journey Purpose"
-            leftIcon={<Users className="w-4 h-4" />}
-            value={formData.tripType}
+            leftIcon={<Compass className="w-4 h-4" />}
+            value={formData.tripType || ''}
             onChange={(e) => setFormData({ ...formData, tripType: e.target.value })}
           />
         </div>
 
         <Textarea
           label="Additional Details (Optional)"
-          placeholder="Mention passenger count, luggage details, or special requests..."
+          placeholder="Mention pickup time, luggage details, multi-day stops, or special requests..."
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
         />
@@ -262,19 +393,19 @@ export const UniversalEnquiryForm: React.FC<UniversalEnquiryFormProps> = ({
           type="submit"
           variant="primary"
           size="lg"
-          className="w-full shadow-xl"
+          className="w-full shadow-md"
           isLoading={isSubmitting}
           rightIcon={<Send className="w-4 h-4" />}
         >
           Submit Travel Enquiry
         </Button>
 
-        <div className="pt-2 flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-400 text-center">
-          <span className="flex items-center space-x-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-gold-500 shrink-0" />
+        <div className="pt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] text-[#64748B] text-center">
+          <span className="flex items-center space-x-1.5">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#9E731B] shrink-0" />
             <span>Your contact info is strictly confidential.</span>
           </span>
-          <span>•</span>
+          <span className="hidden sm:inline">•</span>
           <span>No advance payment required to enquire.</span>
         </div>
       </form>

@@ -5,9 +5,9 @@ import { useContactModal } from '@/context/ContactModalContext';
 import { BRAND_DETAILS } from '@/constants/brand';
 
 const NUMBERS = [
-  { raw: '9443914314', display: '+91 94439 14314', label: '' },
-  { raw: '8012781549', display: '+91 80127 81549', label: '' },
-  { raw: '8148251567', display: '+91 81482 51567', label: '' },
+  { raw: '8148251567', display: '+91 81482 51567' },
+  { raw: '9443914314', display: '+91 94439 14314' },
+  { raw: '8012781549', display: '+91 80127 81549' },
 ];
 
 export const ContactModal: React.FC = () => {
@@ -23,14 +23,13 @@ export const ContactModal: React.FC = () => {
     }
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
     };
   }, [modalType, closeModal]);
 
   if (!modalType) return null;
 
   const isCall = modalType === 'call';
-
   const defaultMsg = BRAND_DETAILS.whatsapp.defaultMessage;
   const messageToUse = customMessage || defaultMsg;
 
@@ -53,7 +52,7 @@ export const ContactModal: React.FC = () => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={closeModal}
-          className="fixed inset-0 bg-black/80 backdrop-blur-md cursor-pointer"
+          className="fixed inset-0 bg-[#141E2B]/70 backdrop-blur-sm cursor-pointer"
         />
 
         {/* Modal / Bottom Sheet Box */}
@@ -61,29 +60,29 @@ export const ContactModal: React.FC = () => {
           initial={{ y: '100%', opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: '100%', opacity: 0 }}
-          transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-          className="relative w-full max-w-lg bg-dark-card border border-slate-800 rounded-t-3xl sm:rounded-3xl p-6 sm:p-8 shadow-2xl z-10 gold-border-glow max-h-[90vh] overflow-y-auto"
+          transition={{ type: 'spring', damping: 26, stiffness: 300 }}
+          className="relative w-full max-w-lg bg-white border border-[#E5DFD3] rounded-t-3xl sm:rounded-3xl p-6 sm:p-8 shadow-2xl z-10 max-h-[90vh] overflow-y-auto"
         >
-          {/* Top Close & Handle */}
-          <div className="flex items-center justify-between border-b border-slate-800 pb-4 mb-6">
+          {/* Top Header */}
+          <div className="flex items-center justify-between border-b border-[#E5DFD3] pb-4 mb-6">
             <div className="flex items-center space-x-3">
               <div
-                className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
                   isCall
-                    ? 'bg-gold-500/10 border border-gold-500/30 text-gold-500'
-                    : 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-400'
+                    ? 'bg-[#C89B3C]/15 border border-[#C89B3C]/35 text-[#8A6112]'
+                    : 'bg-emerald-50 border border-emerald-200 text-emerald-700'
                 }`}
               >
                 {isCall ? <Phone className="w-5 h-5" /> : <MessageSquare className="w-5 h-5" />}
               </div>
               <div>
-                <h3 className="font-serif font-bold text-xl text-white">
-                  {isCall ? 'Choose a Number' : 'Choose WhatsApp Number'}
+                <h3 className="font-serif font-bold text-xl text-[#141E2B]">
+                  {isCall ? 'Choose a Number to Call' : 'Choose WhatsApp Number'}
                 </h3>
-                <p className="text-xs text-slate-300">
+                <p className="text-xs text-[#475569]">
                   {isCall
-                    ? 'Select the number you would like to call.'
-                    : 'Select the WhatsApp number to chat with.'}
+                    ? 'Tap any 24×7 travel desk number below to call directly.'
+                    : 'Select a WhatsApp number to start an instant chat.'}
                 </p>
               </div>
             </div>
@@ -91,40 +90,39 @@ export const ContactModal: React.FC = () => {
             <button
               onClick={closeModal}
               aria-label="Close modal"
-              className="p-2 rounded-full bg-dark-surface border border-slate-800 text-slate-400 hover:text-white hover:border-gold-500/40 transition-colors cursor-pointer"
+              className="p-2 rounded-full bg-[#FAF8F4] border border-[#E5DFD3] text-[#475569] hover:text-[#141E2B] hover:border-[#C89B3C] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          {/* 3 Premium Number Cards */}
+          {/* 3 Number Cards */}
           <div className="space-y-3">
             {NUMBERS.map((num) => (
               <button
                 key={num.raw}
                 onClick={() => handleSelectNumber(num.raw)}
-                className="w-full text-left p-4 rounded-2xl bg-dark-surface border border-slate-800 hover:border-gold-500/60 shadow-lg hover:shadow-gold-500/10 transition-all cursor-pointer group flex items-center justify-between"
+                className="w-full text-left p-4 rounded-2xl bg-[#FAF8F4] border border-[#E5DFD3] hover:border-[#C89B3C] hover:bg-white shadow-xs hover:shadow-md transition-all cursor-pointer group flex items-center justify-between"
               >
                 <div className="flex items-center space-x-4">
                   <div
-                    className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${
+                    className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors ${
                       isCall
-                        ? 'bg-gold-500/20 text-gold-400 group-hover:bg-gold-500 group-hover:text-black'
-                        : 'bg-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500 group-hover:text-black'
-                    } transition-colors`}
+                        ? 'bg-[#C89B3C]/15 text-[#8A6112] group-hover:bg-[#C89B3C] group-hover:text-[#141E2B]'
+                        : 'bg-emerald-100 text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white'
+                    }`}
                   >
                     {isCall ? <Phone className="w-5 h-5" /> : <MessageSquare className="w-5 h-5" />}
                   </div>
 
                   <div>
-                    <span className="font-serif font-bold text-lg text-white group-hover:text-gold-400 transition-colors block">
-                      {isCall ? '📞 ' : '💬 '}{num.display}
+                    <span className="font-serif font-bold text-base sm:text-lg text-[#141E2B] group-hover:text-[#8A6112] transition-colors block">
+                      {num.display}
                     </span>
-                    <span className="text-xs text-slate-400 block font-medium">{num.label}</span>
                   </div>
                 </div>
 
-                <div className="flex items-center space-x-1 text-slate-400 group-hover:text-gold-400 transition-colors">
+                <div className="flex items-center space-x-1 text-[#64748B] group-hover:text-[#8A6112] transition-colors shrink-0">
                   <span className="text-xs font-semibold hidden sm:inline">
                     {isCall ? 'Call Now' : 'Chat'}
                   </span>
@@ -134,8 +132,7 @@ export const ContactModal: React.FC = () => {
             ))}
           </div>
 
-          {/* Footer note */}
-          <p className="text-[11px] text-slate-500 text-center mt-6">
+          <p className="text-[11px] text-[#64748B] text-center mt-6">
             Available 24×7 for bookings, enquiries & outstation assistance.
           </p>
         </motion.div>

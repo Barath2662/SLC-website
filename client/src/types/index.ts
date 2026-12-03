@@ -35,6 +35,7 @@ export interface DestinationItem {
   id: string;
   name: string;
   slug: string;
+  routeLabel?: string;
   category: 'Hill Station' | 'Pilgrimage' | 'City / Outstation' | 'Leisure & Theme Park';
   distanceFromCoimbatore: string;
   travelTime: string;

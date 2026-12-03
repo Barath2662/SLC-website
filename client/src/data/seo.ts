@@ -2,101 +2,130 @@ import { SEOMetadata } from '@/types';
 
 export const PAGE_SEO_DATA: Record<string, SEOMetadata> = {
   home: {
-    title: 'Srii Lakshmi Cab | Premium Cab & Taxi Service in Coimbatore Since 2007',
-    description: 'Srii Lakshmi Cab offers premium cab services, airport transfers, outstation taxis, tempo travellers, Urbania, coaches, mini buses, and buses in Coimbatore. Trusted since 2007.',
+    title: 'Premium Cab, Intercity Taxi & South India Tour Service in Coimbatore Since 2007',
+    description:
+      'Srii Lakshmi Cab offers Coimbatore taxi services, airport transfers, Bangalore/Chennai/Cochin to Coimbatore cabs, Tamil Nadu, Kerala, Karnataka & Andhra Pradesh tours, Tempo Traveller (9/13/17), Force Urbania (13/16), and 55-seater tourist buses.',
     keywords: [
+      'Srii Lakshmi Cab',
       'Cab Service in Coimbatore',
       'Taxi Service in Coimbatore',
-      'Travels in Coimbatore',
-      'Travel Agency in Coimbatore',
-      'Best Cab Service in Coimbatore',
-      'Taxi Booking Coimbatore',
-      'Cab Rental Coimbatore',
-      'Outstation Taxi Coimbatore',
+      'South India Tour Packages from Coimbatore',
+      'Tamil Nadu Tour Packages',
+      'Kerala Tour Packages from Coimbatore',
+      'Karnataka Tour Packages from Coimbatore',
+      'Andhra Pradesh Tour Packages from Coimbatore',
+      'Bangalore to Coimbatore Cab',
+      'Coimbatore to Bangalore Taxi',
+      'Chennai to Coimbatore Cab',
+      'Coimbatore to Chennai Taxi',
+      'Cochin to Coimbatore Cab',
+      'Coimbatore to Cochin Taxi',
       'Airport Taxi Coimbatore',
-      'Coimbatore Taxi'
-    ]
+      'Tempo Traveller Rental Coimbatore',
+      'Force Urbania Rental Coimbatore',
+    ],
   },
   about: {
-    title: 'About Srii Lakshmi Cab | Trusted Travel Partner Since 2007',
-    description: 'Learn about Srii Lakshmi Cab, a trusted travel company in Coimbatore providing reliable taxi and travel services across South India since 2007.',
+    title: 'About Srii Lakshmi Cab | Trusted South India Travel Partner Since 2007',
+    description:
+      'Learn about Srii Lakshmi Cab in Singanallur, Coimbatore. Over 18+ years providing Tamil Nadu, Kerala, Karnataka, and Andhra Pradesh tours, airport transfers, and intercity cabs.',
     keywords: [
       'About Srii Lakshmi Cab',
-      'Coimbatore Travel Agency History',
+      'Coimbatore Travel Agency',
       'Trusted Travels Coimbatore',
-      'Singanallur Cab Service'
-    ]
+      'South India Tour Operator Coimbatore',
+      'Singanallur Cab Service',
+    ],
   },
   fleet: {
-    title: 'Our Fleet | Cars, Tempo Travellers, Urbania, Coaches & Buses',
-    description: 'Explore our fleet of hatchbacks, sedans, SUVs, MVPs, tempo travellers, Force Urbania, coaches, mini buses, and buses for every travel need.',
+    title: 'Our Fleet | Cars, Tempo Travellers (9/13/17), Urbania (13/16), Coaches & 55-Seater Buses',
+    description:
+      'Explore Srii Lakshmi Cab fleet in Coimbatore: Hatchbacks, Sedans, 6-seater SUVs, Innova Crysta MVPs, 9/13/17-seater Tempo Travellers, 13/16-seater Force Urbania, 21-seater Coaches, 35-seater Mini Buses, and 55-seater Tourist Buses.',
     keywords: [
       'Fleet Rental Coimbatore',
-      'Tempo Traveller Coimbatore',
-      'Force Urbania Rental Coimbatore',
-      'Mini Bus Rental Coimbatore',
-      'Tourist Bus Coimbatore'
-    ]
+      '6 Seater SUV Rental Coimbatore',
+      '9 13 17 Seater Tempo Traveller Coimbatore',
+      'Force Urbania 13 16 Seater Coimbatore',
+      '21 Seater Coach Coimbatore',
+      '35 Seater Mini Bus Coimbatore',
+      '55 Seater Tourist Bus Coimbatore',
+    ],
   },
   services: {
-    title: 'Travel Services | Airport Transfers, Outstation & Corporate Travel',
-    description: 'Comprehensive cab and travel services in Coimbatore: Airport transfers, outstation taxis, corporate travel, wedding transportation, temple tours, and tour packages.',
+    title: 'Travel Services | South India Tours, Airport Transfers & Intercity Cabs',
+    description:
+      'Comprehensive cab & tour services from Coimbatore: Tamil Nadu, Kerala, Karnataka & Andhra Pradesh tours, Bangalore/Chennai/Cochin intercity cabs, airport drops, corporate & wedding travel.',
     keywords: [
+      'South India Tour Packages',
+      'Tamil Nadu Tour Cabs',
+      'Kerala Tour Packages',
+      'Karnataka Tour Cabs',
+      'Andhra Pradesh Temple Tour',
       'Airport Transfer Coimbatore',
-      'Outstation Taxi Rental',
+      'Outstation Taxi Rental Coimbatore',
       'Wedding Car Rental Coimbatore',
       'Corporate Travel Coimbatore',
-      'Temple Tour Cabs'
-    ]
+    ],
   },
   destinations: {
-    title: 'Popular Destinations from Coimbatore | Ooty, Munnar, Kodaikanal',
-    description: 'Explore popular South India travel destinations from Coimbatore with Srii Lakshmi Cab: Ooty, Kodaikanal, Munnar, Valparai, Mysore, Isha Foundation, Palani and more.',
+    title: 'South India Destinations & Intercity Routes | TN, KL, KA & AP Tours from Coimbatore',
+    description:
+      'Book intercity cabs & tours from Coimbatore to Bangalore, Chennai, Cochin, Ooty, Munnar, Kodaikanal, Valparai, Mysore, Madurai, Rameswaram, Thiruchendur, Wayanad, and Coorg (and return trips).',
     keywords: [
+      'Coimbatore to Bangalore Cab',
+      'Bangalore to Coimbatore Cab',
+      'Coimbatore to Chennai Cab',
+      'Chennai to Coimbatore Cab',
+      'Coimbatore to Cochin Cab',
+      'Cochin to Coimbatore Cab',
       'Coimbatore to Ooty Cab',
       'Coimbatore to Munnar Taxi',
-      'Coimbatore to Kodaikanal Taxi',
-      'Coimbatore to Isha Cab',
-      'South India Tour Packages'
-    ]
+      'Coimbatore to Thiruchendur Cab',
+      'Tamil Nadu Kerala Karnataka Andhra Tour',
+    ],
   },
   gallery: {
-    title: 'Photo Gallery | Fleet, Destinations & Travel Memories',
-    description: 'Browse photo gallery of Srii Lakshmi Cab\'s premium fleet, customer holiday trips to Ooty, Munnar & Kodaikanal, wedding logistics, and corporate travel.',
+    title: 'Photo Gallery | Fleet, South India Destinations & Travel Memories',
+    description:
+      'Browse photos of Srii Lakshmi Cab fleet, Ooty, Munnar, Kodaikanal, Isha Adiyogi, Palani trips, wedding logistics, and corporate travel.',
     keywords: [
       'Srii Lakshmi Cab Photos',
       'Fleet Gallery Coimbatore',
-      'Ooty Trip Photos',
-      'Force Urbania Interiors'
-    ]
+      'South India Tour Photos',
+      'Force Urbania Tempo Traveller Coimbatore',
+    ],
   },
   faq: {
-    title: 'Frequently Asked Questions (FAQ) | Srii Lakshmi Cab',
-    description: 'Find answers to common questions regarding cab rentals, airport drops, outstation tours to Ooty & Munnar, Tempo Traveller bookings, and corporate travel in Coimbatore.',
+    title: 'Frequently Asked Questions (FAQ) | Srii Lakshmi Cab Coimbatore',
+    description:
+      'Answers on booking cabs from Coimbatore, Bangalore/Chennai/Cochin intercity pickups, Tamil Nadu, Kerala, Karnataka & Andhra Pradesh tours, Tempo Travellers, and Urbania.',
     keywords: [
       'Coimbatore Taxi FAQ',
-      'Cab Booking Coimbatore',
-      'Airport Drop Timings',
-      'Outstation Permit Information'
-    ]
+      'Bangalore to Coimbatore Cab FAQ',
+      'Tamil Nadu Kerala Tour Permit FAQ',
+      'Airport Drop Coimbatore',
+    ],
   },
   contact: {
-    title: 'Contact Srii Lakshmi Cab | Call, WhatsApp & Visit Our Office',
-    description: 'Get in touch with Srii Lakshmi Cab for cab bookings, outstation trips, airport transfers, and travel enquiries. Office in Singanallur, Coimbatore. Phone: 9443914314.',
+    title: 'Contact Srii Lakshmi Cab | 24x7 Call, WhatsApp & Office in Singanallur, Coimbatore',
+    description:
+      'Contact Srii Lakshmi Cab in Singanallur, Coimbatore. Call +91 81482 51567 for 24x7 intercity cabs, airport pickups, and Tamil Nadu, Kerala, Karnataka & Andhra tours.',
     keywords: [
       'Contact Srii Lakshmi Cab',
       'Srii Lakshmi Cab Phone Number',
-      'Singanallur Taxi Stand Office',
-      'Coimbatore Taxi Whatsapp'
-    ]
+      'Srii Lakshmi Cab Google Reviews',
+      'Singanallur Coimbatore Travels',
+    ],
   },
   requestQuote: {
-    title: 'Request a Free Travel Quote | Tell Us About Your Journey',
-    description: 'Fill in your journey details and receive a customized vehicle recommendation and travel plan from Srii Lakshmi Cab travel advisors.',
+    title: 'Request a Free Travel Quote | Custom South India Tour & Intercity Cab',
+    description:
+      'Request a custom travel quote from Srii Lakshmi Cab for Tamil Nadu, Kerala, Karnataka, or Andhra Pradesh tours, airport transfers, or Coimbatore ↔ Bangalore/Chennai/Cochin cabs.',
     keywords: [
       'Cab Quote Coimbatore',
-      'Request Travel Quote',
-      'Custom South India Tour Quote'
-    ]
-  }
+      'South India Tour Quote',
+      'Tamil Nadu Kerala Karnataka Tour Quote',
+      'Coimbatore Outstation Cab Quote',
+    ],
+  },
 };

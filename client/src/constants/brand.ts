@@ -8,9 +8,9 @@ export const BRAND_DETAILS = {
   primaryLocation: 'Coimbatore, Tamil Nadu',
   
   phones: [
-    { display: '+91 94439 14314', raw: '9443914314', primary: true },
+    { display: '+91 81482 51567', raw: '8148251567', primary: true },
+    { display: '+91 94439 14314', raw: '9443914314', primary: false },
     { display: '+91 80127 81549', raw: '8012781549', primary: false },
-    { display: '+91 81482 51567', raw: '8148251567', primary: false },
   ],
   
   email: 'cabsriilakshmi@gmail.com',
@@ -29,14 +29,20 @@ export const BRAND_DETAILS = {
   },
   
   whatsapp: {
-    number: '9443914314',
+    number: '8148251567',
     defaultMessage: 'Hello Srii Lakshmi Cab, I would like to enquire about a travel plan from Coimbatore.'
   },
 
   socials: {
     instagram: 'https://instagram.com/sriilakshmicab',
     facebook: 'https://facebook.com/sriilakshmicab',
+    googleProfile: 'https://share.google/6AV2U09v4m75FGK3u',
   },
 
-  siteUrl: 'https://sriilakshmicab.com'
+  siteUrl: 'https://sriilakshmicab.com',
+
+  logos: {
+    light: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796318093/slc_logo_lighttheme_ubbced.jpg',
+    dark: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796318091/slc_logo_darktheme_jmv1ir.jpg',
+  },
 };

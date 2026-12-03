@@ -16,21 +16,21 @@ interface FleetCardProps {
 }
 
 export const FleetCard: React.FC<FleetCardProps> = ({ vehicle }) => {
-  const experiences = (vehicle as FleetCardExtended).idealTravelExperiences ?? vehicle.idealUseCases;
+  const experiences = vehicle.idealTravelExperiences ?? vehicle.idealUseCases;
 
   return (
     <ReflectiveCard
       tint="#ffffff"
-      metalness={0.45}
-      roughness={0.45}
-      blurStrength={6}
-      shine={0.6}
-      glare={0.3}
+      metalness={0.2}
+      roughness={0}
+      blurStrength={0}
+      shine={0.35}
+      glare={0.15}
       grayscale={0}
-      warp={0.1}
+      warp={0}
       warpScale={1}
       bevel={1}
-      tiltStrength={8}
+      tiltStrength={5}
       radius={20}
       enableTilt
       intro
@@ -39,72 +39,72 @@ export const FleetCard: React.FC<FleetCardProps> = ({ vehicle }) => {
       <div
         className="flex flex-col h-full overflow-hidden"
         style={{
-          background: 'rgba(255,255,255,0.94)',
-          border: '1px solid rgba(200,164,77,0.18)',
+          background: '#FFFFFF',
+          border: '1px solid #E5DFD3',
           borderRadius: 20,
         }}
       >
         {/* Image Banner */}
-        <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-[#F8F6F1]">
+        <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-[#141E2B]">
           <img
             src={vehicle.imageUrl}
             alt={`Srii Lakshmi Cab ${vehicle.name}`}
             className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
             loading="lazy"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0E1621]/75 via-transparent to-transparent" />
 
           {/* Capacity Badges */}
-          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-white">
-            <div className="flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-black/75 border border-[#C8A44D]/40 backdrop-blur-md">
-              <Users className="w-3.5 h-3.5 text-[#C8A44D]" />
-              <span className="font-semibold">{vehicle.passengerCapacity} Seats</span>
+          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 text-xs text-white">
+            <div className="flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-[#141E2B]/90 border border-[#DFBE6F]/55 backdrop-blur-md shrink-0">
+              <Users className="w-3.5 h-3.5 text-[#F3D991]" />
+              <span className="font-semibold text-white">{vehicle.passengerCapacity} Seats</span>
             </div>
-            <div className="flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-black/75 border border-white/20 backdrop-blur-md">
-              <Luggage className="w-3.5 h-3.5 text-slate-300" />
-              <span className="text-[11px] text-slate-200">{vehicle.luggageCapacity}</span>
+            <div className="flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-[#141E2B]/85 border border-white/25 backdrop-blur-md min-w-0">
+              <Luggage className="w-3.5 h-3.5 text-[#DFBE6F] shrink-0" />
+              <span className="text-[11px] text-white font-medium truncate">{vehicle.luggageCapacity}</span>
             </div>
           </div>
         </div>
 
         {/* Content */}
         <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <h3 className="font-serif font-bold text-xl text-[#111111] hover:text-[#C8A44D] transition-colors">
+          <div className="space-y-2.5">
+            <div className="flex items-start justify-between gap-2">
+              <h3 className="font-serif font-bold text-xl text-[#141E2B] hover:text-[#7A540E] transition-colors">
                 {vehicle.name}
               </h3>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#C8A44D] px-2 py-0.5 rounded bg-[#C8A44D]/10 border border-[#C8A44D]/30">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#7A540E] px-2.5 py-0.5 rounded bg-[#C89B3C]/16 border border-[#C89B3C]/45 shrink-0 mt-1">
                 AC Luxury
               </span>
             </div>
 
-            <p className="text-xs text-[#4B5563] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#334155] leading-relaxed font-medium">
               {vehicle.tagline}
             </p>
 
             {/* Models list */}
-            {(vehicle as FleetCardExtended).models && (vehicle as FleetCardExtended).models!.length > 0 && (
-              <div className="pt-1 flex items-start space-x-1.5">
-                <Car className="w-3.5 h-3.5 text-[#C8A44D] shrink-0 mt-0.5" />
-                <span className="text-[11px] text-[#374151] font-medium leading-snug">
-                  {(vehicle as FleetCardExtended).models!.join(' · ')}
+            {vehicle.models && vehicle.models.length > 0 && (
+              <div className="pt-0.5 flex items-start space-x-1.5">
+                <Car className="w-3.5 h-3.5 text-[#8A6112] shrink-0 mt-0.5" />
+                <span className="text-xs text-[#1E293B] font-semibold leading-snug">
+                  {vehicle.models.join(' · ')}
                 </span>
               </div>
             )}
 
             {/* Travel Experiences */}
-            <div className="pt-2 space-y-1.5">
-              <span className="text-[11px] font-bold text-[#C8A44D] uppercase tracking-wider block">
+            <div className="pt-1.5 space-y-1.5">
+              <span className="text-[11px] font-bold text-[#7A540E] uppercase tracking-wider block">
                 Ideal For:
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {experiences.slice(0, 4).map((exp, idx) => (
                   <span
                     key={idx}
-                    className="text-[11px] px-2.5 py-1 rounded-lg bg-[#F8F6F1] border border-[#E7E5E4] text-[#374151] font-medium inline-flex items-center space-x-1"
+                    className="text-[11px] px-2.5 py-1 rounded-lg bg-[#F5F0E6] border border-[#DDD4C3] text-[#141E2B] font-semibold inline-flex items-center space-x-1"
                   >
-                    <CheckCircle2 className="w-3 h-3 text-[#C8A44D] shrink-0" />
+                    <CheckCircle2 className="w-3 h-3 text-[#8A6112] shrink-0" />
                     <span>{exp}</span>
                   </span>
                 ))}
@@ -113,18 +113,18 @@ export const FleetCard: React.FC<FleetCardProps> = ({ vehicle }) => {
           </div>
 
           {/* Actions */}
-          <div className="pt-3 border-t border-[#E7E5E4] flex items-center gap-2">
-            <Link to={`${ROUTES.FLEET}/${vehicle.slug}`} className="flex-1">
+          <div className="pt-3 border-t border-[#E5DFD3] grid grid-cols-2 gap-2">
+            <Link to={`${ROUTES.FLEET}/${vehicle.slug}`} className="block">
               <Button
                 variant="outline"
                 size="sm"
                 className="w-full text-xs"
                 rightIcon={<ArrowRight className="w-3.5 h-3.5" />}
               >
-                Vehicle Specs
+                Specs
               </Button>
             </Link>
-            <Link to={`${ROUTES.REQUEST_QUOTE}?vehicle=${encodeURIComponent(vehicle.name)}`} className="flex-1">
+            <Link to={`${ROUTES.REQUEST_QUOTE}?vehicle=${encodeURIComponent(vehicle.name)}`} className="block">
               <Button variant="primary" size="sm" className="w-full text-xs">
                 Get Quote
               </Button>

@@ -53,8 +53,13 @@ export const handleCreateEnquiry = async (req: Request, res: Response) => {
   }
 };
 
-export const handleListEnquiries = (_req: Request, res: Response) => {
+export const handleListEnquiries = (req: Request, res: Response) => {
   try {
+    const adminKey = process.env.ADMIN_API_KEY;
+    if (adminKey && req.headers['x-admin-key'] !== adminKey) {
+      return res.status(401).json({ error: 'Unauthorized. Valid x-admin-key header required.' });
+    }
+
     const records = getEnquiries(50);
     return res.json({ success: true, enquiries: records });
   } catch (error) {

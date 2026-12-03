@@ -6,7 +6,7 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
     name: 'Suresh Kumar',
     location: 'Coimbatore',
     rating: 5,
-    comment: 'We booked a 15-seater Tempo Traveller for a family trip to Ooty. The vehicle was clean, AC was powerful, and the driver navigated the 36 hairpin bends smoothly. Excellent service!',
+    comment: 'We booked a 13-seater Tempo Traveller for a family trip to Ooty. The vehicle was clean, AC was powerful, and the driver navigated the 36 hairpin bends smoothly. Excellent service!',
     tripType: 'Ooty Family Trip',
     date: 'Recent Trip'
   },

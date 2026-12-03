@@ -4,34 +4,34 @@
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 
-  --color-gold-300: #f3e8c4;
-  --color-gold-400: #d4af37;
-  --color-gold-500: #c8a44d;
-  --color-gold-600: #b8932e;
-  --color-gold-700: #92741d;
+  --color-gold-300: #f3d991;
+  --color-gold-400: #dfbe6f;
+  --color-gold-500: #c89b3c;
+  --color-gold-600: #9e731b;
+  --color-gold-700: #79551c;
 
-  /* Theme tokens mapping to luxury light palette */
-  --color-dark-bg: #fcfcfa;
-  --color-dark-card: #ffffff;
-  --color-dark-surface: #f8f6f1;
-  --color-dark-border: #e7e5e4;
+  --color-navy-950: #0e1621;
+  --color-navy-900: #141e2b;
+  --color-navy-800: #1d2c40;
+  --color-navy-700: #283c54;
 
-  --color-light-bg: #fcfcfa;
-  --color-light-bg-secondary: #f8f6f1;
-  --color-light-card: #ffffff;
-  --color-light-section-alt: #f4f1ea;
-  --color-light-border: #e7e5e4;
-  --color-light-text-primary: #111111;
-  --color-light-text-secondary: #4b5563;
-  --color-light-text-muted: #6b7280;
+  --color-ivory-50: #faf8f4;
+  --color-ivory-100: #f3efe6;
+  --color-ivory-200: #e5dfd3;
 }
 
 @layer base {
+  html {
+    background-color: #faf8f4;
+    scroll-behavior: smooth;
+  }
+
   body {
-    background-color: #fcfcfa;
-    color: #111111;
+    background-color: #faf8f4;
+    color: #141e2b;
     font-family: var(--font-sans);
     overflow-x: hidden;
+    line-height: 1.6;
   }
 
   h1, h2, h3, h4, .font-heading {
@@ -40,28 +40,59 @@
 
   /* Accessible Focus Ring */
   :focus-visible {
-    outline: 2px solid #c8a44d;
+    outline: 3px solid #c89b3c;
     outline-offset: 2px;
+  }
+
+  button, a, input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img {
+    max-width: 100%;
   }
 }
 
 /* Custom Gold Gradient & Glow Effects */
 .gold-gradient-text {
-  background: linear-gradient(135deg, #b8932e 0%, #c8a44d 50%, #92741d 100%);
+  background: linear-gradient(135deg, #9e731b 0%, #c89b3c 52%, #79551c 100%);
   -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-text-light {
+  background: linear-gradient(135deg, #f6e3a8 0%, #dfbe6f 50%, #c89b3c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gold-gradient-bg {
-  background: linear-gradient(135deg, #e5ca68 0%, #c8a44d 50%, #b8932e 100%);
+  background: linear-gradient(135deg, #e5c675 0%, #c89b3c 52%, #b08227 100%);
+}
+
+.dark-hero-bg {
+  background: linear-gradient(135deg, #101925 0%, #172536 55%, #1f3147 100%);
 }
 
 .gold-border-glow {
-  box-shadow: 0 4px 20px rgba(200, 164, 77, 0.15);
+  box-shadow: 0 10px 28px rgba(138, 97, 18, 0.12);
 }
 
 .gold-border-glow:hover {
-  box-shadow: 0 6px 25px rgba(200, 164, 77, 0.25);
+  box-shadow: 0 14px 36px rgba(138, 97, 18, 0.2);
+}
+
+.page-container {
+  width: min(100% - 2rem, 80rem);
+  margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+  .page-container {
+    width: min(100% - 1.25rem, 80rem);
+  }
 }
 
 /* Reduced Motion Support for Accessibility (WCAG 2.1 AA) */
@@ -79,13 +110,12 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #fcfcfa;
+  background: #faf8f4;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d6d3d1;
+  background: #cfc6b5;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #c8a44d;
+  background: #c89b3c;
 }
-

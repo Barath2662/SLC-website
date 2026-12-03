@@ -1,57 +1,31 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Eye } from 'lucide-react';
 import { ROUTES } from '@/constants/routes';
 import { Button } from '@/components/ui/Button';
+import { LightboxModal } from '@/components/gallery/LightboxModal';
+import { GALLERY_DATA } from '@/data/gallery';
 
 export const GalleryPreview: React.FC = () => {
-  const images = [
-    {
-      url: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=800&auto=format&fit=crop',
-      title: 'Force Urbania Luxury Transport',
-      category: 'Fleet Showcase',
-    },
-    {
-      url: 'https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?q=80&w=800&auto=format&fit=crop',
-      title: 'Ooty Tea Garden Tour Route',
-      category: 'Destinations',
-    },
-    {
-      url: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=800&auto=format&fit=crop',
-      title: 'SUV Hill Station Expedition',
-      category: 'Hill Station Travel',
-    },
-    {
-      url: 'https://images.unsplash.com/photo-1567157577867-05ccb1388e66?q=80&w=800&auto=format&fit=crop',
-      title: 'Isha Foundation Adiyogi Trip',
-      category: 'Temple Pilgrimage',
-    },
-    {
-      url: 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?q=80&w=800&auto=format&fit=crop',
-      title: 'Tempo Traveller Group Outing',
-      category: 'Group Travel',
-    },
-    {
-      url: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=800&auto=format&fit=crop',
-      title: 'Executive Sedan Airport Drop',
-      category: 'Corporate Transfers',
-    },
-  ];
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+
+  const previewItems = GALLERY_DATA.slice(0, 6);
 
   return (
-    <section className="py-20 bg-[#FCFCFA]">
+    <section className="py-16 sm:py-20 bg-[#F3EFE6] border-y border-[#E5DFD3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 gap-4">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C8A44D] px-3 py-1 rounded-full bg-[#C8A44D]/10 border border-[#C8A44D]/30 inline-block mb-3">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#8A6112] px-3 py-1 rounded-full bg-[#C89B3C]/12 border border-[#C89B3C]/35 inline-block mb-3">
               Photo Showcase
             </span>
-            <h2 className="font-serif font-bold text-3xl sm:text-4xl text-[#111111] tracking-wide">
+            <h2 className="font-serif font-bold text-2xl sm:text-3xl lg:text-4xl text-[#141E2B] tracking-tight">
               Srii Lakshmi Cab Gallery
             </h2>
           </div>
 
-          <div className="mt-4 md:mt-0">
+          <div>
             <Link to={ROUTES.GALLERY}>
               <Button variant="outline" size="md" rightIcon={<ArrowRight className="w-4 h-4" />}>
                 View Full Photo Gallery
@@ -61,37 +35,50 @@ export const GalleryPreview: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {images.map((img, idx) => (
-            <div
-              key={idx}
-              className="group relative h-64 rounded-2xl overflow-hidden bg-white border border-[#E7E5E4] hover:border-[#C8A44D]/40 shadow-md cursor-pointer"
+          {previewItems.map((img, idx) => (
+            <button
+              key={img.id}
+              type="button"
+              onClick={() => {
+                setSelectedIndex(idx);
+                setLightboxOpen(true);
+              }}
+              className="group relative h-64 w-full text-left rounded-2xl overflow-hidden bg-[#141E2B] border border-[#E5DFD3] hover:border-[#C89B3C]/60 shadow-md hover:shadow-xl transition-all cursor-pointer"
             >
               <img
-                src={img.url}
+                src={img.imageUrl}
                 alt={img.title}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0E1621]/92 via-[#141E2B]/30 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
 
-              <div className="absolute inset-0 p-6 flex flex-col justify-between">
-                <span className="self-start text-[10px] font-bold uppercase tracking-wider text-[#C8A44D] px-2.5 py-1 rounded-full bg-black/60 border border-[#C8A44D]/30">
+              <div className="absolute inset-0 p-5 flex flex-col justify-between">
+                <span className="self-start text-[10px] font-bold uppercase tracking-wider text-[#F3D991] px-2.5 py-1 rounded-full bg-[#141E2B]/80 border border-[#DFBE6F]/35 backdrop-blur-sm">
                   {img.category}
                 </span>
 
-                <div className="flex items-center justify-between">
-                  <h3 className="font-serif font-bold text-lg text-white group-hover:text-[#C8A44D] transition-colors">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-serif font-bold text-base sm:text-lg text-white group-hover:text-[#F3D991] transition-colors">
                     {img.title}
                   </h3>
-                  <div className="w-8 h-8 rounded-full bg-[#C8A44D] text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="w-8 h-8 rounded-full gold-gradient-bg text-[#141E2B] flex items-center justify-center opacity-85 sm:opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
                     <Eye className="w-4 h-4" />
                   </div>
                 </div>
               </div>
-            </div>
+            </button>
           ))}
         </div>
       </div>
+
+      <LightboxModal
+        items={previewItems}
+        currentIndex={selectedIndex}
+        isOpen={lightboxOpen}
+        onClose={() => setLightboxOpen(false)}
+        onNavigate={setSelectedIndex}
+      />
     </section>
   );
 };

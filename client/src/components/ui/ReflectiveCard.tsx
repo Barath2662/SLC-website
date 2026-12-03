@@ -76,13 +76,13 @@ const ReflectiveCard: React.FC<ReflectiveCardProps> = ({
 
   useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
 
+  void roughness;
   const tintHex = tint.replace('#', '');
   const r = parseInt(tintHex.slice(0, 2) || 'ff', 16);
   const g = parseInt(tintHex.slice(2, 4) || 'ff', 16);
   const b = parseInt(tintHex.slice(4, 6) || 'ff', 16);
-  const tintOpacity = metalness * 0.18;
+  const tintOpacity = metalness * 0.14;
   const blurPx = blurStrength * (1 - metalness * 0.3);
-  const surfaceOpacity = 1 - roughness * 0.5;
   const warpAmount = warp * warpScale * 6;
   const glareX = mousePos.x * 100;
   const glareY = mousePos.y * 100;
@@ -127,23 +127,23 @@ const ReflectiveCard: React.FC<ReflectiveCardProps> = ({
       )}
 
       <div
+        className="h-full flex flex-col"
         style={{
           position: 'relative',
           borderRadius: radius + warpAmount,
           overflow: 'hidden',
           zIndex: 1,
-          backdropFilter: `blur(${blurPx}px) saturate(${1 + metalness * 0.8})`,
-          WebkitBackdropFilter: `blur(${blurPx}px) saturate(${1 + metalness * 0.8})`,
+          backdropFilter: `blur(${blurPx}px) saturate(${1 + metalness * 0.6})`,
+          WebkitBackdropFilter: `blur(${blurPx}px) saturate(${1 + metalness * 0.6})`,
           background: `linear-gradient(135deg,
-            rgba(${r},${g},${b},${tintOpacity + 0.08}) 0%,
-            rgba(${r},${g},${b},${tintOpacity + 0.03}) 100%)`,
+            rgba(${r},${g},${b},${tintOpacity + 0.06}) 0%,
+            rgba(${r},${g},${b},${tintOpacity + 0.02}) 100%)`,
           border: `1px solid rgba(${r},${g},${b},${0.18 + metalness * 0.12})`,
           boxShadow: `
-            0 ${4 + tiltStrength * 0.4}px ${20 + metalness * 20}px rgba(0,0,0,${0.16 + metalness * 0.1}),
-            inset 0 1px 1px rgba(255,255,255,${0.5 * metalness}),
-            inset 0 -1px 1px rgba(0,0,0,${0.08 * metalness})`,
+            0 ${4 + tiltStrength * 0.4}px ${18 + metalness * 16}px rgba(20,30,43,${0.08 + metalness * 0.06}),
+            inset 0 1px 1px rgba(255,255,255,${0.4 * metalness}),
+            inset 0 -1px 1px rgba(0,0,0,${0.05 * metalness})`,
           filter: grayscale > 0 ? `grayscale(${grayscale})` : undefined,
-          opacity: surfaceOpacity,
         }}
       >
         {/* Specular sweep */}
@@ -155,7 +155,7 @@ const ReflectiveCard: React.FC<ReflectiveCardProps> = ({
             zIndex: 2,
             pointerEvents: 'none',
             background: `radial-gradient(ellipse 65% 55% at ${glareX}% ${glareY}%,
-              rgba(255,255,255,${shine * 0.4}) 0%,
+              rgba(255,255,255,${shine * 0.22}) 0%,
               rgba(255,255,255,0) 70%)`,
             transition: 'background 0.05s linear',
           }}
@@ -170,7 +170,7 @@ const ReflectiveCard: React.FC<ReflectiveCardProps> = ({
               zIndex: 3,
               pointerEvents: 'none',
               background: `radial-gradient(circle 25% at ${glareX}% ${glareY}%,
-                rgba(255,255,255,${glare * 0.55}) 0%,
+                rgba(255,255,255,${glare * 0.3}) 0%,
                 rgba(255,255,255,0) 70%)`,
               transition: 'background 0.08s linear',
               mixBlendMode: 'overlay',
@@ -178,7 +178,7 @@ const ReflectiveCard: React.FC<ReflectiveCardProps> = ({
           />
         )}
         {/* Content */}
-        <div style={{ position: 'relative', zIndex: 4 }}>
+        <div className="h-full flex flex-col flex-1" style={{ position: 'relative', zIndex: 4 }}>
           {children}
           {(name || role) && !children && (
             <div className="p-6">

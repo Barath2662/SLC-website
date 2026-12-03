@@ -8,13 +8,14 @@ export const CTABanner: React.FC = () => {
   const { openCallModal, openWhatsAppModal } = useContactModal();
 
   return (
-    <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-dark-card via-black to-dark-card border border-gold-500/40 p-8 sm:p-12 shadow-2xl gold-border-glow">
-      <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
-        <span className="text-xs font-semibold uppercase tracking-widest text-gold-400 px-3.5 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 inline-block">
+    <div className="relative rounded-3xl overflow-hidden dark-hero-bg border border-[#C89B3C]/35 p-6 sm:p-12 shadow-2xl">
+      <div className="absolute -top-24 -right-24 w-64 h-64 bg-[#C89B3C]/12 rounded-full blur-3xl pointer-events-none" />
+      <div className="relative z-10 max-w-4xl mx-auto text-center space-y-5">
+        <span className="text-xs font-semibold uppercase tracking-widest text-[#F3D991] px-3.5 py-1 rounded-full bg-[#C89B3C]/15 border border-[#DFBE6F]/35 inline-block">
           24×7 Instant Cab Dispatch
         </span>
 
-        <h2 className="font-serif font-extrabold text-2xl sm:text-4xl text-white tracking-wide leading-tight">
+        <h2 className="font-serif font-extrabold text-2xl sm:text-4xl text-white tracking-tight leading-tight">
           Ready to Book Your Journey With Srii Lakshmi Cab?
         </h2>
 
@@ -23,7 +24,7 @@ export const CTABanner: React.FC = () => {
         </p>
 
         {/* Call & WhatsApp CTAs */}
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
           <Button
             variant="primary"
             size="lg"
@@ -35,7 +36,7 @@ export const CTABanner: React.FC = () => {
           </Button>
 
           <Button
-            variant="outline"
+            variant="outline-dark"
             size="lg"
             onClick={() => openWhatsAppModal()}
             className="w-full sm:w-auto"
@@ -46,9 +47,9 @@ export const CTABanner: React.FC = () => {
         </div>
 
         {/* Feature Trust Bullets */}
-        <div className="pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400">
+        <div className="pt-6 border-t border-white/15 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs text-slate-300">
           <div className="flex items-center space-x-1.5">
-            <Clock className="w-4 h-4 text-gold-500" />
+            <Clock className="w-4 h-4 text-[#DFBE6F]" />
             <span>24×7 Round-The-Clock Support</span>
           </div>
 
@@ -58,8 +59,8 @@ export const CTABanner: React.FC = () => {
           </div>
 
           <div className="flex items-center space-x-1.5">
-            <Award className="w-4 h-4 text-gold-500" />
-            <span>18+ Years Trusted Heritage</span>
+            <Award className="w-4 h-4 text-[#DFBE6F]" />
+            <span>{BRAND_DETAILS.experienceYears} Years Trusted Heritage</span>
           </div>
         </div>
       </div>

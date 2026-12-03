@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ExternalLink, Star } from 'lucide-react';
 import { MetaHead } from '@/seo/MetaHead';
 import { SchemaOrg } from '@/seo/SchemaOrg';
 import { HeroSection } from '@/components/home/HeroSection';
@@ -25,14 +25,17 @@ import { SERVICES_DATA } from '@/data/services';
 import { DESTINATIONS_DATA } from '@/data/destinations';
 import { HOMEPAGE_FAQS } from '@/data/faq';
 import { TESTIMONIALS_DATA } from '@/data/testimonials';
+import { PAGE_SEO_DATA } from '@/data/seo';
+import { BRAND_DETAILS } from '@/constants/brand';
 import { ROUTES } from '@/constants/routes';
 
 export const HomePage: React.FC = () => {
   return (
     <>
       <MetaHead
-        title="Premium Cab & Taxi Service in Coimbatore Since 2007"
-        description="Srii Lakshmi Cab offers premium cab services, airport transfers, outstation taxis, tempo travellers, Urbania, coaches, mini buses, and buses in Coimbatore. Trusted since 2007."
+        title={PAGE_SEO_DATA.home.title}
+        description={PAGE_SEO_DATA.home.description}
+        keywords={PAGE_SEO_DATA.home.keywords}
       />
       <SchemaOrg schemaType="LocalBusiness" />
 
@@ -46,12 +49,12 @@ export const HomePage: React.FC = () => {
       <AboutPreview />
 
       {/* 4. Fleet Showcase */}
-      <section className="py-20 bg-dark-bg">
+      <section className="py-16 sm:py-20 bg-[#FAF8F4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             badge="Our Premium Fleet"
             title="Vehicles for Every Journey & Group Size"
-            subtitle="From compact hatchbacks to executive Urbania and 40+ seater buses, explore our clean, well-maintained fleet driven by experienced professionals."
+            subtitle="From compact hatchbacks to executive Urbania and 55-seater tourist buses, explore our clean, well-maintained fleet driven by experienced professionals."
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -60,7 +63,7 @@ export const HomePage: React.FC = () => {
             ))}
           </div>
 
-          <div className="text-center mt-12">
+          <div className="text-center mt-10 sm:mt-12">
             <Link to={ROUTES.FLEET}>
               <Button variant="outline" size="lg" rightIcon={<ArrowRight className="w-4 h-4" />}>
                 Explore All Fleet Categories
@@ -71,15 +74,19 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 5. Interactive Vehicle Recommendation Wizard */}
-      <VehicleRecommendationWizard />
+      <section className="py-16 sm:py-20 bg-[#F3EFE6] border-y border-[#E5DFD3]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <VehicleRecommendationWizard />
+        </div>
+      </section>
 
       {/* 6. Services Preview */}
-      <section className="py-20 bg-dark-card/40 border-y border-slate-800/80">
+      <section className="py-16 sm:py-20 bg-[#FAF8F4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             badge="Tailored Services"
             title="Travel Solutions for Every Purpose"
-            subtitle="Whether you need a 24x7 airport drop, an outstation hill tour, wedding guest mobility, or daily employee transportation."
+            subtitle="Whether you need a 24×7 airport drop, an outstation hill tour, wedding guest mobility, or daily employee transportation."
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -88,7 +95,7 @@ export const HomePage: React.FC = () => {
             ))}
           </div>
 
-          <div className="text-center mt-12">
+          <div className="text-center mt-10 sm:mt-12">
             <Link to={ROUTES.SERVICES}>
               <Button variant="outline" size="lg" rightIcon={<ArrowRight className="w-4 h-4" />}>
                 View All Travel Services
@@ -99,12 +106,12 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 7. Popular Destinations Preview */}
-      <section className="py-20 bg-dark-bg">
+      <section className="py-16 sm:py-20 bg-[#F3EFE6] border-y border-[#E5DFD3]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             badge="South India Destinations"
-            title="Explore Scenic Places from Coimbatore"
-            subtitle="Hassle-free outstation cab travel to Ooty, Munnar, Kodaikanal, Mysore, Isha Foundation, Palani, and major South Indian tourist destinations."
+            title="Explore Scenic Places & Intercity Routes"
+            subtitle="Bidirectional intercity cabs (Coimbatore ↔ Bangalore, Chennai, Cochin) and custom Tamil Nadu, Kerala, Karnataka, and Andhra Pradesh tours to Ooty, Munnar, Kodaikanal, Madurai, and Thiruchendur."
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -113,7 +120,7 @@ export const HomePage: React.FC = () => {
             ))}
           </div>
 
-          <div className="text-center mt-12">
+          <div className="text-center mt-10 sm:mt-12">
             <Link to={ROUTES.DESTINATIONS}>
               <Button variant="outline" size="lg" rightIcon={<ArrowRight className="w-4 h-4" />}>
                 Explore All South India Destinations
@@ -130,7 +137,7 @@ export const HomePage: React.FC = () => {
       <JourneyTimeline />
 
       {/* 10. Customer Testimonials */}
-      <section className="py-20 bg-dark-bg">
+      <section className="py-16 sm:py-20 bg-[#FAF8F4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             badge="Customer Reviews"
@@ -143,6 +150,24 @@ export const HomePage: React.FC = () => {
               <TestimonialCard key={item.id} testimonial={item} />
             ))}
           </div>
+
+          <div className="text-center mt-10">
+            <a
+              href={BRAND_DETAILS.socials.googleProfile}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block"
+            >
+              <Button
+                variant="outline"
+                size="md"
+                leftIcon={<Star className="w-4 h-4 fill-[#C89B3C] text-[#C89B3C]" />}
+                rightIcon={<ExternalLink className="w-4 h-4" />}
+              >
+                View Verified Google Reviews
+              </Button>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -150,7 +175,7 @@ export const HomePage: React.FC = () => {
       <GalleryPreview />
 
       {/* 12. FAQ Section */}
-      <section className="py-20 bg-dark-card/40 border-y border-slate-800/80">
+      <section className="py-16 sm:py-20 bg-[#FAF8F4] border-b border-[#E5DFD3]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             badge="Got Questions?"
@@ -163,7 +188,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 13. Lead Capture Form Section */}
-      <section className="py-20 bg-dark-bg">
+      <section className="py-16 sm:py-20 bg-[#F3EFE6]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <UniversalEnquiryForm
             formTitle="Plan Your Journey With Us"
@@ -173,9 +198,11 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 14. Final Call To Action Banner */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-        <CTABanner />
-      </div>
+      <section className="bg-[#F3EFE6] pb-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <CTABanner />
+        </div>
+      </section>
     </>
   );
 };

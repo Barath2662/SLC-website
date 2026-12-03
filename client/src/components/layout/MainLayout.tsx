@@ -1,5 +1,5 @@
-import React from 'react';
-import { Outlet } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { FloatingCTA } from './FloatingCTA';
@@ -8,8 +8,14 @@ import { ContactModal } from '@/components/common/ContactModal';
 import { SchemaOrg } from '@/seo/SchemaOrg';
 
 export const MainLayout: React.FC = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname]);
+
   return (
-    <div className="min-h-screen flex flex-col bg-dark-bg text-slate-100 font-sans antialiased selection:bg-gold-500 selection:text-black transition-colors duration-300">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F4] text-[#141E2B] font-sans antialiased selection:bg-[#C89B3C] selection:text-[#141E2B] transition-colors duration-300">
       {/* Session Splash Screen */}
       <SplashScreen />
 

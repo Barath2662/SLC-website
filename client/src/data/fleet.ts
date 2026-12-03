@@ -34,7 +34,7 @@ export const FLEET_DATA: VehicleCategoryExtended[] = [
       'Bluetooth audio system',
       'Ample legroom for 4 passengers'
     ],
-    imageUrl: 'https://images.unsplash.com/photo-1626668011687-e9ca714c9c27?q=80&w=1200&auto=format&fit=crop',
+    imageUrl: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796317971/hatchpack_zlwroc.webp',
     overview: 'Ideal for small families and solo travellers seeking quick, budget-conscious transportation within Coimbatore or short outstation runs. Our Maruti WagonR fleet offers easy maneuverability making city sightseeing effortless.',
     faqs: [
       {
@@ -79,7 +79,7 @@ export const FLEET_DATA: VehicleCategoryExtended[] = [
       'USB phone charging ports',
       'Uniformed commercial driver'
     ],
-    imageUrl: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?q=80&w=1200&auto=format&fit=crop',
+    imageUrl: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796318209/sedan_mbjc5w.webp',
     overview: 'Our executive Sedans — Toyota Etios, Maruti Swift Dzire, and Honda Amaze — offer smooth highway stability, high boot space, and executive polish. Perfect for airport drops, corporate delegation, and outstation trips.',
     faqs: [
       {
@@ -101,7 +101,7 @@ export const FLEET_DATA: VehicleCategoryExtended[] = [
     name: 'SUV',
     slug: 'suv',
     tagline: 'Powerful Performance & Superior Hill Station Comfort',
-    passengerCapacity: 7,
+    passengerCapacity: 6,
     luggageCapacity: '3 Large + 2 Medium Bags',
     models: ['Maruti Ertiga', 'Kia Carens', 'Toyota Innova'],
     idealUseCases: [
@@ -119,12 +119,12 @@ export const FLEET_DATA: VehicleCategoryExtended[] = [
     features: [
       'High ground clearance for hilly terrain',
       'Dual blower rear AC vents',
-      'Flexible 6-7 passenger seating layouts',
+      'Comfortable 6-passenger seating layout',
       'Roof carrier support for extra luggage',
       'Powerful diesel engine for steep inclines',
       'Senior driver with 10+ yrs hill experience'
     ],
-    imageUrl: 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=1200&auto=format&fit=crop',
+    imageUrl: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796318270/suv_nx367f.webp',
     overview: 'Conquer Nilgiri hairpins and Anamalai tea garden slopes in comfort. Our SUV fleet — Maruti Ertiga, Kia Carens, and Toyota Innova — delivers high torque, high ground clearance, and spacious seating for family vacations.',
     faqs: [
       {
@@ -169,7 +169,7 @@ export const FLEET_DATA: VehicleCategoryExtended[] = [
       'Rear AC controls for every row',
       'All-India tourist permit'
     ],
-    imageUrl: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?q=80&w=1200&auto=format&fit=crop',
+    imageUrl: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796318325/mvp_q9ivag.webp',
     overview: 'The Toyota Innova Crysta offers the ideal combination of premium seating and smooth ride quality. Whether taking senior citizens on temple tours to Palani and Rameswaram or heading out for a multi-day tour, our Innova Crysta provides total peace of mind.',
     faqs: [
       {
@@ -187,9 +187,9 @@ export const FLEET_DATA: VehicleCategoryExtended[] = [
     name: 'Tempo Traveller',
     slug: 'tempo-traveller',
     tagline: 'Spacious Group Travel with Executive Pushback Recliners',
-    passengerCapacity: 20,
+    passengerCapacity: '9 / 13 / 17',
     luggageCapacity: 'Separate Rear Luggage Boot (8-10 Bags)',
-    models: ['12 Seater Tempo Traveller', '16 Seater Tempo Traveller', '20 Seater Tempo Traveller'],
+    models: ['9 Seater Tempo Traveller', '13 Seater Tempo Traveller', '17 Seater Tempo Traveller'],
     idealUseCases: [
       'Large Family Outstation Trips',
       'Group Pilgrimage Tours',
@@ -203,19 +203,19 @@ export const FLEET_DATA: VehicleCategoryExtended[] = [
       'School & College'
     ],
     features: [
-      '12 / 16 / 20 Seater configurations',
+      '9 / 13 / 17 Seater configurations',
       '2x1 luxury pushback leather recliners',
       'High roof ceiling allowing walk-through standing',
       'Individual AC ducts & reading lights',
       'LED TV with Surround Audio system',
       'Dedicated rear luggage compartment'
     ],
-    imageUrl: 'https://images.unsplash.com/photo-1570125909517-53cb21c89ff2?q=80&w=1200&auto=format&fit=crop',
-    overview: 'Move your entire group together without splitting into multiple cabs. Available in 12-seater, 16-seater, and 20-seater configurations. Featuring high standing headroom, pushback seats, and entertainment systems, Tempo Travellers make long outstation group travel memorable.',
+    imageUrl: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796318410/Tempo_Traveller_hbhe0a.webp',
+    overview: 'Move your entire group together without splitting into multiple cabs. Available in 9-seater, 13-seater, and 17-seater configurations. Featuring high standing headroom, pushback seats, and entertainment systems, Tempo Travellers make long outstation group travel memorable.',
     faqs: [
       {
         question: 'What Tempo Traveller seat configurations are available?',
-        answer: 'We offer 12-seater, 16-seater, and 20-seater Tempo Travellers to match your group size perfectly.'
+        answer: 'We offer 9-seater, 13-seater, and 17-seater Tempo Travellers to match your group size perfectly.'
       },
       {
         question: 'Can Tempo Travellers travel to Munnar and Kodaikanal?',
@@ -228,9 +228,9 @@ export const FLEET_DATA: VehicleCategoryExtended[] = [
     name: 'Force Urbania',
     slug: 'force-urbania',
     tagline: 'Ultra-Luxury VIP Van with European Design & Monocoque Comfort',
-    passengerCapacity: 17,
+    passengerCapacity: '13 / 16',
     luggageCapacity: 'Dedicated Deep Rear Luggage Bay',
-    models: ['Force Urbania 12 Seater', 'Force Urbania 17 Seater'],
+    models: ['Force Urbania 13 Seater', 'Force Urbania 16 Seater'],
     idealUseCases: [
       'VIP Executive Corporate Delegation',
       'Luxury Wedding Guest Transportation',
@@ -251,12 +251,12 @@ export const FLEET_DATA: VehicleCategoryExtended[] = [
       'Air suspension for smooth highway flight feel',
       'Advanced ABS, EBD & airbag safety systems'
     ],
-    imageUrl: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=1200&auto=format&fit=crop',
-    overview: 'Redefining group travel elegance. Force Urbania available in 12-seater and 17-seater configurations combines airline-first-class seating, panoramic sight-seeing glass, and monocoque road stability. Perfect for corporate leadership delegations and luxury wedding transportation.',
+    imageUrl: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796318476/urbania_y7dch0.webp',
+    overview: 'Redefining group travel elegance. Force Urbania available in 13-seater and 16-seater configurations combines airline-first-class seating, panoramic sight-seeing glass, and monocoque road stability. Perfect for corporate leadership delegations and luxury wedding transportation.',
     faqs: [
       {
         question: 'What are the available Urbania configurations?',
-        answer: 'We offer Force Urbania in 12-seater and 17-seater variants to suit your group size and occasion.'
+        answer: 'We offer Force Urbania in 13-seater and 16-seater variants to suit your group size and occasion.'
       },
       {
         question: 'How is Force Urbania different from a standard Tempo Traveller?',
@@ -291,7 +291,7 @@ export const FLEET_DATA: VehicleCategoryExtended[] = [
       'PA System for tour guides and speech',
       'Commercial highway permit'
     ],
-    imageUrl: 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?q=80&w=1200&auto=format&fit=crop',
+    imageUrl: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796318636/Coach21Seater_db11wf.webp',
     overview: 'Mid-sized executive coaches bridging the gap between Tempo Travellers and large buses. Ideal for corporate delegations, wedding shuttles, and educational group tours.',
     faqs: [
       {
@@ -327,7 +327,7 @@ export const FLEET_DATA: VehicleCategoryExtended[] = [
       'Under-floor luggage storage bay',
       'Senior commercial driver & cleaner'
     ],
-    imageUrl: 'https://images.unsplash.com/photo-1464219789935-c2d9d9aba644?q=80&w=1200&auto=format&fit=crop',
+    imageUrl: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796318719/35-seater-mini-bus_hc9vr2.webp',
     overview: 'Designed for efficient medium-group logistics. Widely chosen by Coimbatore educational institutions for industrial visits and corporations for event shuttles.',
     faqs: [
       {
@@ -341,7 +341,7 @@ export const FLEET_DATA: VehicleCategoryExtended[] = [
     name: 'Luxury Tourist Bus',
     slug: 'bus',
     tagline: 'High-Capacity Air-Suspension Bus for Conventions & Large Groups',
-    passengerCapacity: 50,
+    passengerCapacity: 55,
     luggageCapacity: 'High Volume Luggage Hold',
     idealUseCases: [
       'Grand Wedding Guest Transportation',
@@ -356,19 +356,19 @@ export const FLEET_DATA: VehicleCategoryExtended[] = [
       'Corporate Transportation'
     ],
     features: [
-      '40 / 45 / 50 Seater configurations',
+      'Up to 55 Seater luxury configuration',
       'Full air-suspension for vibration-free ride',
       'Reclining 2x2 luxury seats',
       'Dual LED monitors & surround sound audio',
       'Enormous under-floor luggage space',
       'Experienced interstate highway crew'
     ],
-    imageUrl: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=1200&auto=format&fit=crop',
-    overview: 'Our flagship 40-50 seater luxury buses provide smooth interstate group travel. Perfect for large wedding parties, temple package tours, and corporate conventions.',
+    imageUrl: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796318780/bus_ffwvvk.webp',
+    overview: 'Our flagship 55-seater luxury tourist buses provide smooth interstate group travel. Perfect for large wedding parties, temple package tours, and corporate conventions.',
     faqs: [
       {
         question: 'What is the seat capacity of your largest tourist bus?',
-        answer: 'We provide 40-seater, 45-seater, and 50-seater air-suspension luxury buses.'
+        answer: 'We provide up to 55-seater air-suspension luxury tourist buses.'
       }
     ]
   }

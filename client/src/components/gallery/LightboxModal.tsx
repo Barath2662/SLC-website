@@ -35,7 +35,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
 
   if (!isOpen || items.length === 0) return null;
 
-  const currentItem = items[currentIndex];
+  const currentItem = items[currentIndex] || items[0];
 
   const handlePrev = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -50,22 +50,22 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-xl p-4 sm:p-6 animate-in fade-in duration-200 cursor-pointer"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0E1621]/95 backdrop-blur-xl p-4 sm:p-6 animate-in fade-in duration-200 cursor-pointer"
     >
       {/* Top Header Bar */}
       <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10 text-white pointer-events-none">
         <div className="flex items-center space-x-3 pointer-events-auto">
-          <span className="text-xs font-semibold uppercase tracking-widest text-gold-400 px-3 py-1 rounded-full bg-dark-card border border-gold-500/30">
+          <span className="text-xs font-semibold uppercase tracking-widest text-[#F3D991] px-3 py-1 rounded-full bg-[#141E2B] border border-[#DFBE6F]/35">
             {currentItem.category}
           </span>
-          <span className="text-xs text-slate-400">
+          <span className="text-xs text-slate-300">
             {currentIndex + 1} / {items.length}
           </span>
         </div>
 
         <button
           onClick={onClose}
-          className="p-2.5 rounded-full bg-dark-card/80 border border-slate-700 text-slate-200 hover:text-white hover:border-gold-500 transition-colors pointer-events-auto cursor-pointer"
+          className="p-2.5 rounded-full bg-[#141E2B]/90 border border-white/20 text-slate-200 hover:text-white hover:border-[#DFBE6F] transition-colors pointer-events-auto cursor-pointer"
           aria-label="Close Lightbox"
         >
           <X className="w-6 h-6" />
@@ -75,12 +75,12 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
       {/* Main Image Container */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative max-w-5xl max-h-[80vh] w-full flex flex-col items-center justify-center cursor-default"
+        className="relative max-w-5xl max-h-[82vh] w-full flex flex-col items-center justify-center cursor-default"
       >
         <img
           src={currentItem.imageUrl}
           alt={currentItem.title}
-          className="max-h-[70vh] w-auto max-w-full object-contain rounded-2xl border border-gold-500/20 shadow-2xl"
+          className="max-h-[65vh] sm:max-h-[70vh] w-auto max-w-full object-contain rounded-2xl border border-[#DFBE6F]/25 shadow-2xl"
         />
 
         {/* Caption Bar */}
@@ -92,12 +92,30 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             {currentItem.caption}
           </p>
         </div>
+
+        {/* Mobile Prev/Next Controls */}
+        <div className="flex sm:hidden items-center justify-center gap-4 mt-4">
+          <button
+            onClick={handlePrev}
+            className="p-2.5 rounded-full bg-[#141E2B] border border-white/20 text-slate-200 hover:text-[#F3D991]"
+            aria-label="Previous Image"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <button
+            onClick={handleNext}
+            className="p-2.5 rounded-full bg-[#141E2B] border border-white/20 text-slate-200 hover:text-[#F3D991]"
+            aria-label="Next Image"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+        </div>
       </div>
 
-      {/* Navigation Buttons */}
+      {/* Desktop Navigation Buttons */}
       <button
         onClick={handlePrev}
-        className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-dark-card/80 border border-slate-700 text-slate-200 hover:text-gold-400 hover:border-gold-500 transition-all cursor-pointer hidden sm:flex items-center justify-center"
+        className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-[#141E2B]/90 border border-white/20 text-slate-200 hover:text-[#F3D991] hover:border-[#DFBE6F] transition-all cursor-pointer hidden sm:flex items-center justify-center"
         aria-label="Previous Image"
       >
         <ChevronLeft className="w-6 h-6" />
@@ -105,7 +123,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
 
       <button
         onClick={handleNext}
-        className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-dark-card/80 border border-slate-700 text-slate-200 hover:text-gold-400 hover:border-gold-500 transition-all cursor-pointer hidden sm:flex items-center justify-center"
+        className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-[#141E2B]/90 border border-white/20 text-slate-200 hover:text-[#F3D991] hover:border-[#DFBE6F] transition-all cursor-pointer hidden sm:flex items-center justify-center"
         aria-label="Next Image"
       >
         <ChevronRight className="w-6 h-6" />

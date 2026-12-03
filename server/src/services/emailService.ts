@@ -2,7 +2,7 @@ import nodemailer from 'nodemailer';
 import { EnquiryRecord } from '../database/db';
 
 const GMAIL_USER = process.env.GMAIL_USER || 'cabsriilakshmi@gmail.com';
-const GMAIL_PASS = process.env.GMAIL_PASSWORD || '';
+const GMAIL_PASS = (process.env.GMAIL_PASSWORD || '').replace(/\s+/g, '');
 
 const transporter = nodemailer.createTransport({
   service: 'gmail',

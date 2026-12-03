@@ -17,8 +17,7 @@ export const ContactModalProvider: React.FC<{ children: React.ReactNode }> = ({ 
   const [customMessage, setCustomMessage] = useState<string | undefined>(undefined);
 
   const openCallModal = () => {
-    setModalType('call');
-    setCustomMessage(undefined);
+    window.location.href = 'tel:+918148251567';
   };
 
   const openWhatsAppModal = (msg?: string) => {

@@ -15,23 +15,27 @@ export const MetaHead: React.FC<MetaHeadProps> = ({
   title,
   description,
   canonicalUrl,
-  ogImage = `${BRAND_DETAILS.siteUrl}/og-image.jpg`,
+  ogImage = BRAND_DETAILS.logos.dark,
   keywords,
   type = 'website',
 }) => {
   const pageTitle = title
     ? `${title} | ${BRAND_DETAILS.name}`
-    : `${BRAND_DETAILS.name} | Premium Cab & Taxi Service in Coimbatore Since 2007`;
+    : `${BRAND_DETAILS.name} | Premium Cab & South India Tour Service in Coimbatore Since 2007`;
 
   const pageDescription =
     description ||
-    'Srii Lakshmi Cab offers premium cab services, airport transfers, outstation taxis, tempo travellers, Urbania, coaches, mini buses, and buses in Coimbatore. Trusted since 2007.';
+    'Srii Lakshmi Cab offers Coimbatore taxi services, airport transfers, Bangalore/Chennai/Cochin to Coimbatore cabs, Tamil Nadu, Kerala, Karnataka & Andhra Pradesh tours, Tempo Travellers, Force Urbania & Tourist Buses.';
 
-  const currentUrl = canonicalUrl || (typeof window !== 'undefined' ? window.location.href : BRAND_DETAILS.siteUrl);
+  const currentUrl =
+    canonicalUrl ||
+    (typeof window !== 'undefined'
+      ? `${BRAND_DETAILS.siteUrl}${window.location.pathname}`
+      : BRAND_DETAILS.siteUrl);
 
   const keywordString = keywords
     ? keywords.join(', ')
-    : 'Cab Service in Coimbatore, Taxi Service Coimbatore, Airport Taxi Coimbatore, Outstation Taxi, Tempo Traveller Rental Coimbatore, Force Urbania Coimbatore, Bus Rental Coimbatore';
+    : 'Srii Lakshmi Cab, Cab Service in Coimbatore, South India Tour, Tamil Nadu Tour, Kerala Tour, Karnataka Tour, Andhra Tour, Bangalore to Coimbatore Cab, Chennai to Coimbatore Cab, Cochin to Coimbatore Cab, Tempo Traveller Coimbatore, Force Urbania Coimbatore';
 
   return (
     <Helmet>
@@ -39,6 +43,10 @@ export const MetaHead: React.FC<MetaHeadProps> = ({
       <title>{pageTitle}</title>
       <meta name="description" content={pageDescription} />
       <meta name="keywords" content={keywordString} />
+      <meta name="robots" content="index, follow" />
+      <meta name="geo.region" content="IN-TN" />
+      <meta name="geo.placename" content="Coimbatore, Tamil Nadu" />
+      <meta name="geo.position" content={`${BRAND_DETAILS.address.latitude};${BRAND_DETAILS.address.longitude}`} />
       <link rel="canonical" href={currentUrl} />
 
       {/* OpenGraph Tags */}

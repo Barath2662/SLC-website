@@ -22,16 +22,18 @@ export const Navbar: React.FC = () => {
   ];
 
   const logo = (
-    <Link to={ROUTES.HOME} className="flex items-center space-x-3 group cursor-pointer" style={{ textDecoration: 'none' }}>
-      <div className="w-9 h-9 rounded-xl gold-gradient-bg flex items-center justify-center font-serif font-extrabold text-black text-lg shadow-md group-hover:scale-105 transition-transform shrink-0">
-        {BRAND_DETAILS.shortName}
-      </div>
+    <Link to={ROUTES.HOME} className="flex items-center gap-2.5 group cursor-pointer shrink-0" style={{ textDecoration: 'none' }}>
+      <img
+        src={BRAND_DETAILS.logos.light}
+        alt={`${BRAND_DETAILS.name} Logo`}
+        className="w-10 h-10 rounded-xl object-cover border border-[#E5DFD3] shadow-sm group-hover:scale-105 transition-transform shrink-0 bg-white"
+      />
       <div className="flex flex-col leading-none">
-        <span className="font-serif font-extrabold text-base sm:text-lg tracking-wider text-[#111111] group-hover:text-[#C8A44D] transition-colors">
+        <span className="font-serif font-extrabold text-sm sm:text-base xl:text-lg tracking-wide text-[#141E2B] group-hover:text-[#9E731B] transition-colors whitespace-nowrap">
           {BRAND_DETAILS.name}
         </span>
-        <span className="text-[9px] uppercase tracking-widest text-[#C8A44D] font-semibold mt-0.5">
-          Since {BRAND_DETAILS.establishedYear} · Coimbatore
+        <span className="text-[9px] uppercase tracking-widest text-[#9E731B] font-semibold mt-0.5 whitespace-nowrap">
+          Coimbatore
         </span>
       </div>
     </Link>
@@ -43,6 +45,7 @@ export const Navbar: React.FC = () => {
         variant="primary"
         size="sm"
         onClick={openCallModal}
+        className="w-full lg:w-auto"
         leftIcon={<Phone className="w-3.5 h-3.5" />}
       >
         Call Us
@@ -51,7 +54,8 @@ export const Navbar: React.FC = () => {
         variant="outline"
         size="sm"
         onClick={() => openWhatsAppModal()}
-        leftIcon={<MessageSquare className="w-3.5 h-3.5 text-emerald-600" />}
+        className="w-full lg:w-auto"
+        leftIcon={<MessageSquare className="w-3.5 h-3.5 text-emerald-700" />}
       >
         WhatsApp
       </Button>
@@ -68,8 +72,8 @@ export const Navbar: React.FC = () => {
       layout="split"
       surface="glass"
       size="md"
-      bounce={0.3}
-      stretch={0.5}
+      bounce={0.25}
+      stretch={0.35}
       collapse="auto"
       intro
       rightSlot={rightSlot}

@@ -2,7 +2,7 @@ import React from 'react';
 import { cn } from '@/utils/cn';
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-  variant?: 'dark' | 'glass' | 'cream';
+  variant?: 'dark' | 'glass' | 'cream' | 'navy';
   hoverEffect?: boolean;
   goldGlow?: boolean;
   children: React.ReactNode;
@@ -23,16 +23,17 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
     const baseStyles = 'rounded-2xl transition-all duration-300 overflow-hidden';
 
     const variants = {
-      dark: 'bg-white border border-[#E7E5E4] text-[#111111] shadow-md',
-      glass: 'bg-white/90 backdrop-blur-md border border-[#E7E5E4] text-[#111111] shadow-lg',
-      cream: 'bg-[#F8F6F1] border border-[#E7E5E4] text-[#111111] shadow-sm',
+      dark: 'bg-white border border-[#E5DFD3] text-[#141E2B] shadow-sm',
+      glass: 'bg-white/92 backdrop-blur-md border border-[#E5DFD3] text-[#141E2B] shadow-md',
+      cream: 'bg-[#F3EFE6] border border-[#E5DFD3] text-[#141E2B] shadow-sm',
+      navy: 'bg-[#141E2B] border border-[#283C54] text-white shadow-lg',
     };
 
     const hoverStyles = hoverEffect
-      ? 'hover:-translate-y-1.5 hover:border-[#C8A44D]/50 hover:shadow-xl'
+      ? 'hover:-translate-y-1 hover:border-[#C89B3C]/50 hover:shadow-xl'
       : '';
 
-    const glowStyles = goldGlow ? 'gold-border-glow border-[#C8A44D]/40' : '';
+    const glowStyles = goldGlow ? 'gold-border-glow border-[#C89B3C]/40' : '';
 
     return (
       <div

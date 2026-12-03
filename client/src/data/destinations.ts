@@ -9,7 +9,7 @@ export const DESTINATIONS_DATA: DestinationItem[] = [
     distanceFromCoimbatore: '86 km',
     travelTime: '2.5 - 3 Hours',
     bestTimeToVisit: 'October to June',
-    heroImage: 'https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?q=80&w=1200&auto=format&fit=crop',
+    heroImage: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796319511/ooty_ele75a.webp',
     tagline: 'Queen of Hill Stations — Tea Gardens, Nilgiri Mountain Railway & Cool Climate',
     overview: 'Nestled in the Nilgiri Hills, Ooty is South India’s most beloved hill destination. Travel comfortably from Coimbatore via Mettupalayam ghat road with 36 scenic hairpin bends. Enjoy pleasant mountain weather, botanical gardens, pine forests, and tea estates.',
     attractions: [
@@ -45,7 +45,7 @@ export const DESTINATIONS_DATA: DestinationItem[] = [
     distanceFromCoimbatore: '68 km',
     travelTime: '2 Hours',
     bestTimeToVisit: 'Year-round',
-    heroImage: 'https://images.unsplash.com/photo-1593693397690-362cb9666fc2?q=80&w=1200&auto=format&fit=crop',
+    heroImage: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796319556/coonoor_m5tflr.webp',
     tagline: 'Quiet Nilgiri Paradise — Sim’s Park, Tea Estates & Dolphin’s Nose Viewpoint',
     overview: 'Located just below Ooty, Coonoor offers a peaceful, less crowded hill experience surrounded by rolling tea plantations. Famous for Sim’s Park botanical garden and panoramic views of Catherine Falls.',
     attractions: [
@@ -75,7 +75,7 @@ export const DESTINATIONS_DATA: DestinationItem[] = [
     distanceFromCoimbatore: '65 km',
     travelTime: '2 Hours',
     bestTimeToVisit: 'December to May',
-    heroImage: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop',
+    heroImage: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796319606/kothagiri_mynjgj.webp',
     tagline: 'Oldest Nilgiri Hill Station — Kodanad Viewpoint & Catherine Falls Trek',
     overview: 'Kotagiri is the oldest of the three Nilgiri hill stations. Surrounded by lush tea estates and eucalyptus trees, it provides breathtaking vistas from Kodanad Viewpoint overlooking the Bhavanisagar reservoir.',
     attractions: [
@@ -104,7 +104,7 @@ export const DESTINATIONS_DATA: DestinationItem[] = [
     distanceFromCoimbatore: '104 km',
     travelTime: '3.5 Hours',
     bestTimeToVisit: 'September to March',
-    heroImage: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop',
+    heroImage: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796319694/Valparai_xz4v2v.webp',
     tagline: 'Unspoiled Anamalai Hills — 40 Hairpin Bends, Tea Estates & Wildlife Spotting',
     overview: 'Located in the Anamalai Tiger Reserve, Valparai is a pristine hill station world-famous for its 40 hairpin bends from Pollachi. Experience serene tea gardens, lion-tailed macaque spotting, and cool mountain air.',
     attractions: [
@@ -135,7 +135,7 @@ export const DESTINATIONS_DATA: DestinationItem[] = [
     distanceFromCoimbatore: '158 km',
     travelTime: '4.5 - 5 Hours',
     bestTimeToVisit: 'September to May',
-    heroImage: 'https://images.unsplash.com/photo-1593693397690-362cb9666fc2?q=80&w=1200&auto=format&fit=crop',
+    heroImage: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796319740/munnar_xpw7rs.webp',
     tagline: 'God’s Own Hill Station — Endless Tea Carpet, Anamudi Peak & Mattupetty Dam',
     overview: 'Munnar in Kerala is a paradise of tea plantations, misty valleys, and exotic flora. Travel from Coimbatore via Udumalpet and Chinnar Wildlife Sanctuary for an unforgettable cross-border hill holiday.',
     attractions: [
@@ -165,7 +165,7 @@ export const DESTINATIONS_DATA: DestinationItem[] = [
     distanceFromCoimbatore: '172 km',
     travelTime: '4.5 Hours',
     bestTimeToVisit: 'September to May',
-    heroImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop',
+    heroImage: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796319880/kodaikanal_cah0nx.webp',
     tagline: 'Princess of Hill Stations — Kodai Star Lake, Coaker’s Walk & Pillar Rocks',
     overview: 'Perched on the Palani Hills, Kodaikanal is famous for its star-shaped central lake, wooded forest trails, fruit orchards, and mist-covered viewpoints like Coaker’s Walk and Pillar Rocks.',
     attractions: [
@@ -195,7 +195,7 @@ export const DESTINATIONS_DATA: DestinationItem[] = [
     distanceFromCoimbatore: '195 km',
     travelTime: '4.5 - 5 Hours',
     bestTimeToVisit: 'October to March',
-    heroImage: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1200&auto=format&fit=crop',
+    heroImage: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796319959/mysuru_j2ygml.webp',
     tagline: 'Heritage City of Palaces — Amba Vilas Palace, Chamundi Hill & Brindavan Gardens',
     overview: 'Mysore in Karnataka is renowned for its royal heritage, grand palaces, silk sarees, and sandalwood. Travel from Coimbatore through the scenic Sathyamangalam forest or Chamarajanagar route.',
     attractions: [
@@ -224,7 +224,7 @@ export const DESTINATIONS_DATA: DestinationItem[] = [
     distanceFromCoimbatore: '30 km',
     travelTime: '45 - 60 Mins',
     bestTimeToVisit: 'Year-round',
-    heroImage: 'https://images.unsplash.com/photo-1567157577867-05ccb1388e66?q=80&w=1200&auto=format&fit=crop',
+    heroImage: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796319445/coimbatore_emabny.webp',
     tagline: 'Spiritual Center at Velliangiri Foothills — 112ft Adiyogi Shiva Statue & Dhyanalinga',
     overview: 'Located at the serene foothills of Velliangiri Mountains, Isha Yoga Center is world-renowned for the 112ft Adiyogi Shiva statue, Dhyanalinga, Linga Bhairavi, and the evening Divya Nethra laser projection show.',
     attractions: [
@@ -254,7 +254,7 @@ export const DESTINATIONS_DATA: DestinationItem[] = [
     distanceFromCoimbatore: '15 km',
     travelTime: '30 Mins',
     bestTimeToVisit: 'Year-round',
-    heroImage: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1200&auto=format&fit=crop',
+    heroImage: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796320020/marudhamalai_ucu0w5.webp',
     tagline: 'Sacred Hilltop Abode of Lord Murugan — Panoramic City Views & Divine Blessings',
     overview: 'Perched on a scenic hillock of the Western Ghats, Marudhamalai is one of Tamil Nadu’s most revered Murugan temples. Known for its medicinal herbs, hill atmosphere, and spiritual tranquility.',
     attractions: [
@@ -282,7 +282,7 @@ export const DESTINATIONS_DATA: DestinationItem[] = [
     distanceFromCoimbatore: '40 km',
     travelTime: '1 Hour',
     bestTimeToVisit: 'March to October',
-    heroImage: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop',
+    heroImage: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796320098/black-thunder_iemr8r.webp',
     tagline: 'Asia’s Premier Water Theme Park at the Foothills of Nilgiris in Mettupalayam',
     overview: 'Spanning 75 acres near Mettupalayam at the foot of Ooty hills, Black Thunder offers over 40 thrilling water rides, wave pools, and adventure land games. A favorite day outing for families and student groups.',
     attractions: [
@@ -310,7 +310,7 @@ export const DESTINATIONS_DATA: DestinationItem[] = [
     distanceFromCoimbatore: '105 km',
     travelTime: '2.5 Hours',
     bestTimeToVisit: 'Year-round',
-    heroImage: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1200&auto=format&fit=crop',
+    heroImage: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796320171/palani_j6yeej.webp',
     tagline: 'One of the Six Abodes of Lord Murugan (Arupadai Veedu) — Winch & Rope Car',
     overview: 'Palani is one of the most sacred pilgrimage centers in South India, housing the ancient idol created by Siddhar Bhogar from Navapashanam. Accessible by steps, rope car, or funicular railway winch.',
     attractions: [
@@ -338,7 +338,7 @@ export const DESTINATIONS_DATA: DestinationItem[] = [
     distanceFromCoimbatore: '215 km',
     travelTime: '4 - 4.5 Hours',
     bestTimeToVisit: 'October to March',
-    heroImage: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1200&auto=format&fit=crop',
+    heroImage: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796320228/madurai_vx1vyh.webp',
     tagline: 'Cultural Capital of Tamil Nadu — Meenakshi Amman Temple & Thirumalai Nayakkar Palace',
     overview: 'Known as the Lotus City and City of Sleepless Nights (Thoonga Nagaram), Madurai is steeped in 2,500 years of Sangam history. Famous for the soaring gopurams of Meenakshi Amman Temple and famous street food.',
     attractions: [
@@ -367,7 +367,7 @@ export const DESTINATIONS_DATA: DestinationItem[] = [
     distanceFromCoimbatore: '380 km',
     travelTime: '7 - 8 Hours',
     bestTimeToVisit: 'October to April',
-    heroImage: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1200&auto=format&fit=crop',
+    heroImage: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796320277/rameswaram_dpznxg.webp',
     tagline: 'Sacred Island Shrine — Ramanathaswamy Temple 22 Wells & Pamban Bridge',
     overview: 'Located on Pamban Island, Rameswaram is one of the holiest Char Dham pilgrimage sites. Famous for the longest temple corridor in India, 22 holy teertham wells, and the iconic sea-crossing Pamban Bridge.',
     attractions: [
@@ -389,6 +389,40 @@ export const DESTINATIONS_DATA: DestinationItem[] = [
     ]
   },
   {
+    id: 'thiruchendur',
+    name: 'Thiruchendur Murugan Temple',
+    slug: 'thiruchendur',
+    category: 'Pilgrimage',
+    distanceFromCoimbatore: '390 km',
+    travelTime: '7.5 - 8 Hours',
+    bestTimeToVisit: 'October to March',
+    heroImage: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796320337/thiruchendur_zjdhdx.webp',
+    tagline: 'Sacred Seashore Abode of Lord Murugan (Arupadai Veedu) — Bay of Bengal Shrine',
+    overview: 'Thiruchendur Arulmigu Subramanya Swamy Temple is the only seashore shrine among the six Arupadai Veedu abodes of Lord Murugan. Travel comfortably from Coimbatore with family or pilgrimage groups for peaceful darshan, holy sea bath, and coastal temple visits.',
+    attractions: [
+      'Arulmigu Subramanya Swamy Temple',
+      'Nazhikinaru Sacred Freshwater Spring',
+      'Valli Cave (Valli Kugai)',
+      'Thiruchendur Beach & Sunrise View',
+      'Kulasekarapattinam Mutharamman Temple (Nearby)'
+    ],
+    travelTips: [
+      'Start early or choose an overnight AC departure from Coimbatore for morning Viswaroopa Darshan.',
+      'Combine Palani, Madurai, Rameswaram, and Thiruchendur into a multi-day family pilgrimage circuit.'
+    ],
+    recommendedVehicles: ['Sedan', 'SUV', 'MVP', 'Tempo Traveller', 'Force Urbania'],
+    faqs: [
+      {
+        question: 'Can we book a family cab or Tempo Traveller from Coimbatore to Thiruchendur?',
+        answer: 'Yes, we offer comfortable Sedans, SUVs, Innova Crysta MPVs, Tempo Travellers, and Force Urbanias for Coimbatore to Thiruchendur round-trip pilgrimage packages.'
+      },
+      {
+        question: 'Can we cover Madurai or Rameswaram along with Thiruchendur?',
+        answer: 'Yes! Our travel desk regularly arranges 2-to-4 day temple circuit packages covering Madurai, Rameswaram, and Thiruchendur.'
+      }
+    ]
+  },
+  {
     id: 'topslip',
     name: 'Topslip (Anamalai Tiger Reserve)',
     slug: 'topslip',
@@ -396,7 +430,7 @@ export const DESTINATIONS_DATA: DestinationItem[] = [
     distanceFromCoimbatore: '75 km',
     travelTime: '2 Hours',
     bestTimeToVisit: 'November to May',
-    heroImage: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop',
+    heroImage: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796320421/topslip_lgjfob.webp',
     tagline: 'Ecotourism Wildlife Sanctuary — Elephant Camp, Jungle Safari & Teak Forests',
     overview: 'Situated in the Anamalai Hills near Pollachi, Topslip is a rich wildlife habitat known for elephant camps, jungle safaris, medicinal plant gardens, and dense teak forests.',
     attractions: [
@@ -424,7 +458,7 @@ export const DESTINATIONS_DATA: DestinationItem[] = [
     distanceFromCoimbatore: '210 km',
     travelTime: '5.5 Hours',
     bestTimeToVisit: 'October to May',
-    heroImage: 'https://images.unsplash.com/photo-1593693397690-362cb9666fc2?q=80&w=1200&auto=format&fit=crop',
+    heroImage: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796320441/wayanad_womd3p.webp',
     tagline: 'Green Paradise of Kerala — Banasura Sagar Dam, Edakkal Caves & Chembra Peak',
     overview: 'Wayanad offers mist-clad mountains, spice plantations, prehistoric cave etchings at Edakkal, and India’s largest earthen dam at Banasura Sagar.',
     attractions: [
@@ -453,7 +487,7 @@ export const DESTINATIONS_DATA: DestinationItem[] = [
     distanceFromCoimbatore: '310 km',
     travelTime: '7 Hours',
     bestTimeToVisit: 'October to April',
-    heroImage: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop',
+    heroImage: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796320481/coorf_t4ntaa.webp',
     tagline: 'Scotland of India — Coffee Plantations, Abbey Falls & Dubare Elephant Camp',
     overview: 'Famed for aromatic coffee estates, Kodava culture, cascading waterfalls, and lush misty slopes, Coorg is Karnataka’s premier hill getaway.',
     attractions: [
@@ -471,6 +505,112 @@ export const DESTINATIONS_DATA: DestinationItem[] = [
       {
         question: 'Do your vehicles carry Karnataka inter-state permit for Coorg?',
         answer: 'Yes, all our outstation vehicles carry valid Karnataka permits.'
+      }
+    ]
+  },
+  {
+    id: 'bangalore',
+    name: 'Bangalore (Bengaluru)',
+    slug: 'bangalore',
+    routeLabel: 'Coimbatore ↔ Bangalore',
+    category: 'City / Outstation',
+    distanceFromCoimbatore: '365 km',
+    travelTime: '6.5 - 7 Hours',
+    bestTimeToVisit: 'Year-round',
+    heroImage: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796321313/bangaluru_uw2taj.jpg',
+    tagline: 'Coimbatore to Bangalore & Bangalore to Coimbatore — Intercity Cabs & Kempegowda Airport (BLR) Transfers',
+    overview: 'Travel seamlessly in both directions between Coimbatore and Bangalore (Bengaluru) via NH 44 / NH 544 (Salem – Hosur highway). Whether you need a Coimbatore to Bangalore cab for IT park meetings and Kempegowda International Airport (BLR) drops, or a Bangalore to Coimbatore taxi for family visits and onward Nilgiri/Kerala tours, Srii Lakshmi Cab provides punctual AC sedans, 6-seater SUVs, Innova Crysta, Tempo Travellers (9/13/17), and Force Urbania (13/16).',
+    attractions: [
+      'Coimbatore to Bangalore & Bangalore to Coimbatore Drops',
+      'Kempegowda International Airport (BLR) Pickups & Drops',
+      'Electronic City, Whitefield & Outer Ring Road Corporate Travel',
+      'Lalbagh Botanical Garden & Cubbon Park',
+      'Bannerghatta National Park & Wonderla Day Trips',
+      'Mysore – Bangalore – Coimbatore Karnataka Tour Circuits'
+    ],
+    travelTips: [
+      'Available for both one-way intercity drops and multi-day Karnataka tour round trips in either direction.',
+      'Pre-book early morning pickups from Coimbatore or Bangalore to cross Hosur–Silk Board smoothly.'
+    ],
+    recommendedVehicles: ['Sedan', 'SUV', 'MVP', 'Tempo Traveller', 'Force Urbania'],
+    faqs: [
+      {
+        question: 'Do you provide both Coimbatore to Bangalore and Bangalore to Coimbatore cabs?',
+        answer: 'Yes! We operate bidirectional intercity cab service between Coimbatore and Bangalore (including BLR Airport pickups and drops to Coimbatore, Tiruppur, Pollachi, and Ooty).'
+      },
+      {
+        question: 'Can we book a Karnataka tour package starting from Coimbatore or Bangalore?',
+        answer: 'Yes, we organize customized Karnataka tour packages covering Bangalore, Mysore, Coorg, Chikmagalur, and Kabini with all-state tourist permits.'
+      }
+    ]
+  },
+  {
+    id: 'chennai',
+    name: 'Chennai',
+    slug: 'chennai',
+    routeLabel: 'Coimbatore ↔ Chennai',
+    category: 'City / Outstation',
+    distanceFromCoimbatore: '505 km',
+    travelTime: '8 - 9 Hours',
+    bestTimeToVisit: 'Year-round',
+    heroImage: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796321351/chennai_zb2ipq.jpg',
+    tagline: 'Coimbatore to Chennai & Chennai to Coimbatore — Executive Highway Cabs, MAA Airport & Tamil Nadu Tours',
+    overview: 'Reliable 24×7 bidirectional cab rentals connecting Coimbatore and Chennai via Salem, Ulundurpet, and Villupuram. Ideal for Coimbatore to Chennai business travel, embassy/hospital visits, and Chennai International Airport (MAA) transfers, as well as Chennai to Coimbatore pickups for families, weddings, and Tamil Nadu temple & hill station tours.',
+    attractions: [
+      'Coimbatore to Chennai & Chennai to Coimbatore Intercity Cabs',
+      'Chennai International Airport (MAA) Terminal Pickups & Drops',
+      'Marina Beach, Kapaleeshwarar Temple & Mahabalipuram Route',
+      'OMR IT Corridor, Guindy & T. Nagar Business Travel',
+      'Pondicherry, Tirupati & Tamil Nadu Grand Tour Extensions'
+    ],
+    travelTips: [
+      'Overnight highway departures allow comfortable morning arrival in Chennai or Coimbatore.',
+      'Combine Chennai trips with Mahabalipuram, Pondicherry, or Tirupati Andhra Pradesh darshan packages.'
+    ],
+    recommendedVehicles: ['Sedan', 'SUV', 'MVP', 'Tempo Traveller', 'Force Urbania'],
+    faqs: [
+      {
+        question: 'Can I book a cab from Chennai to Coimbatore or Chennai Airport (MAA) to Coimbatore?',
+        answer: 'Yes, Srii Lakshmi Cab arranges pickups from Chennai city and Chennai International Airport (MAA) to Coimbatore, as well as Coimbatore to Chennai trips.'
+      },
+      {
+        question: 'Do you offer complete Tamil Nadu and Andhra Pradesh tour packages from Coimbatore or Chennai?',
+        answer: 'Yes, we design custom Tamil Nadu tour packages (Chennai, Pondicherry, Madurai, Rameswaram, Kanyakumari, Ooty, Kodaikanal) and Andhra tour extensions including Tirupati.'
+      }
+    ]
+  },
+  {
+    id: 'cochin',
+    name: 'Cochin (Kochi)',
+    slug: 'cochin',
+    routeLabel: 'Coimbatore ↔ Cochin',
+    category: 'City / Outstation',
+    distanceFromCoimbatore: '190 km',
+    travelTime: '4.5 - 5 Hours',
+    bestTimeToVisit: 'Year-round',
+    heroImage: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796321410/cochin_x29us5.jpg',
+    tagline: 'Coimbatore to Cochin & Cochin to Coimbatore — COK Airport Transfers & Kerala Backwater Tours',
+    overview: 'Fast, comfortable bidirectional travel between Coimbatore and Cochin (Kochi / Ernakulam) via Palakkad and Thrissur along NH 544. Book Coimbatore to Cochin cabs for Cochin International Airport (COK) flights, port/cruise transfers, and Kerala holiday circuits, or Cochin to Coimbatore pickups for business, textile sourcing, and Nilgiri hill trips.',
+    attractions: [
+      'Coimbatore to Cochin & Cochin to Coimbatore Cabs',
+      'Cochin International Airport (COK) Pickups & Drops',
+      'Fort Kochi, Chinese Fishing Nets & Marine Drive',
+      'Lulu Mall Ernakulam, Athirappilly Falls & Guruvayur Route',
+      'Munnar, Alleppey, Thekkady & Complete Kerala Tour Packages'
+    ],
+    travelTips: [
+      'Just 4.5–5 hours drive from Coimbatore—ideal for COK international flight arrivals and departures.',
+      'Extend your Cochin trip into a complete Kerala tour covering Munnar, Thekkady, Alleppey houseboats, and Kovalam.'
+    ],
+    recommendedVehicles: ['Sedan', 'SUV', 'MVP', 'Tempo Traveller', 'Force Urbania'],
+    faqs: [
+      {
+        question: 'Do you provide Cochin Airport (COK) to Coimbatore and Coimbatore to Cochin cab service?',
+        answer: 'Yes! We provide 24×7 pickups and drops in both directions between Coimbatore and Cochin (Kochi city & COK Airport) with valid Kerala tourist permits.'
+      },
+      {
+        question: 'Can we book a complete Kerala tour package starting from Coimbatore or Cochin?',
+        answer: 'Yes, we arrange custom Kerala tour packages covering Cochin, Athirappilly, Munnar, Thekkady, Alleppey, Wayanad, and Trivandrum.'
       }
     ]
   }

@@ -6,6 +6,7 @@ import { ServiceCard } from '@/components/services/ServiceCard';
 import { UniversalEnquiryForm } from '@/components/enquiry/UniversalEnquiryForm';
 import { CTABanner } from '@/components/common/CTABanner';
 import { SERVICES_DATA } from '@/data/services';
+import { PAGE_SEO_DATA } from '@/data/seo';
 
 export const ServicesPage: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
@@ -24,21 +25,22 @@ export const ServicesPage: React.FC = () => {
   return (
     <>
       <MetaHead
-        title="Our Travel Services | Airport Transfers, Outstation Taxis & Group Travel"
-        description="Comprehensive cab and travel services in Coimbatore: Airport transfers, outstation taxis, corporate travel, wedding transportation, temple tours, and tour packages."
+        title={PAGE_SEO_DATA.services.title}
+        description={PAGE_SEO_DATA.services.description}
+        keywords={PAGE_SEO_DATA.services.keywords}
       />
       <SchemaOrg schemaType="LocalBusiness" />
 
       {/* Hero Banner */}
-      <div className="pt-28 pb-16 bg-gradient-to-b from-black via-dark-card to-dark-bg border-b border-slate-800">
+      <div className="pt-28 pb-16 dark-hero-bg border-b border-[#C89B3C]/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Breadcrumb items={[{ label: 'Our Services' }]} />
+          <Breadcrumb items={[{ label: 'Our Services' }]} variant="dark" />
 
           <div className="max-w-3xl">
-            <span className="text-xs font-semibold uppercase tracking-widest text-gold-400 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 inline-block mb-3">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#F3D991] px-3 py-1 rounded-full bg-[#C89B3C]/15 border border-[#DFBE6F]/35 inline-block mb-3">
               Personalized Travel Solutions
             </span>
-            <h1 className="font-serif font-extrabold text-3xl sm:text-5xl text-white tracking-wide leading-tight mb-4">
+            <h1 className="font-serif font-extrabold text-3xl sm:text-5xl text-white tracking-tight leading-tight mb-4">
               Travel Solutions for Every Journey
             </h1>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
@@ -50,16 +52,16 @@ export const ServicesPage: React.FC = () => {
 
       {/* Filter Tabs & Grid */}
       <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Category Filters */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-10 sm:mb-12">
           {categories.map((cat) => (
             <button
               key={cat}
+              type="button"
               onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+              className={`px-4 sm:px-5 py-2.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                 activeCategory === cat
-                  ? 'gold-gradient-bg text-black shadow-lg font-bold'
-                  : 'bg-dark-card border border-slate-800 text-slate-300 hover:border-gold-500/40 hover:text-white'
+                  ? 'gold-gradient-bg text-[#141E2B] shadow-md font-bold'
+                  : 'bg-white border border-[#E5DFD3] text-[#334155] hover:border-[#C89B3C] hover:text-[#141E2B]'
               }`}
             >
               {cat}
@@ -67,7 +69,6 @@ export const ServicesPage: React.FC = () => {
           ))}
         </div>
 
-        {/* Services Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredServices.map((service) => (
             <ServiceCard key={service.id} service={service} />
@@ -76,17 +77,21 @@ export const ServicesPage: React.FC = () => {
       </section>
 
       {/* Universal Travel Lead Form */}
-      <section className="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <UniversalEnquiryForm
-          formTitle="Tell Us Your Travel Requirements"
-          formSubtitle="Share your travel dates and requirements. Our travel advisor will recommend the best vehicle and travel plan for your trip."
-        />
+      <section className="py-16 bg-[#F3EFE6] border-t border-[#E5DFD3]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <UniversalEnquiryForm
+            formTitle="Tell Us Your Travel Requirements"
+            formSubtitle="Share your travel dates and requirements. Our travel advisor will recommend the best vehicle and travel plan for your trip."
+          />
+        </div>
       </section>
 
       {/* Final Call to Action */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <CTABanner />
-      </div>
+      <section className="bg-[#F3EFE6] pb-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <CTABanner />
+        </div>
+      </section>
     </>
   );
 };
