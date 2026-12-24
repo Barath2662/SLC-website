@@ -39,7 +39,7 @@ export const BRAND_DETAILS = {
     googleProfile: 'https://share.google/6AV2U09v4m75FGK3u',
   },
 
-  siteUrl: 'https://sriilakshmicab.com',
+  siteUrl: import.meta.env.VITE_SITE_URL || 'https://sriilakshmicab.vercel.app',
 
   logos: {
     light: 'https://res.cloudinary.com/ddhtwszqg/image/upload/v1796318093/slc_logo_lighttheme_ubbced.jpg',

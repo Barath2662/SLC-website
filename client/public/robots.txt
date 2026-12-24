@@ -1,10 +1,10 @@
-# Robots.txt for Srii Lakshmi Cab (https://sriilakshmicab.com)
+# Robots.txt for Srii Lakshmi Cab (https://sriilakshmicab.vercel.app)
 User-agent: *
 Allow: /
 
-# Disallow API and temporary internal paths
+# Disallow API and temporary query paths
 Disallow: /api/
 Disallow: /*?*
 
 # Sitemap Location
-Sitemap: https://sriilakshmicab.com/sitemap.xml
+Sitemap: https://sriilakshmicab.vercel.app/sitemap.xml

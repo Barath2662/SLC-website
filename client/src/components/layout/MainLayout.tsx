@@ -5,7 +5,6 @@ import { Footer } from './Footer';
 import { FloatingCTA } from './FloatingCTA';
 import { SplashScreen } from '@/components/common/SplashScreen';
 import { ContactModal } from '@/components/common/ContactModal';
-import { SchemaOrg } from '@/seo/SchemaOrg';
 
 export const MainLayout: React.FC = () => {
   const { pathname } = useLocation();
@@ -18,9 +17,6 @@ export const MainLayout: React.FC = () => {
     <div className="min-h-screen flex flex-col bg-[#FAF8F4] text-[#141E2B] font-sans antialiased selection:bg-[#C89B3C] selection:text-[#141E2B] transition-colors duration-300">
       {/* Session Splash Screen */}
       <SplashScreen />
-
-      {/* Schema.org LocalBusiness structured data */}
-      <SchemaOrg />
 
       {/* Primary Sticky Header */}
       <Navbar />
